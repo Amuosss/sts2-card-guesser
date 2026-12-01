@@ -247,6 +247,7 @@
   .cell-box.hit { background: var(--hit); border-color: var(--hit-border); color: #fff; }
   .cell-box.partial { background: var(--partial); border-color: var(--partial-border); color: #fff; }
   .cell-sub { font-size: 0.72rem; font-weight: 500; opacity: 0.92; margin-top: 2px; }
+  .col-label { display: none; }
 
   .card-title-cell { text-align: left !important; padding-left: 14px !important; }
   .card-title-cell .c-name { font-weight: 700; font-size: 0.96rem; display: block; }
@@ -359,7 +360,7 @@
   }
 
   /* =========================================================
-     スマホ対応（レスポンシブ）
+     スマホ対応（横スクロールなし・コンパクトブロック表示）
      ========================================================= */
   @media (max-width: 768px) {
     header { padding: 10px 12px; position: static; }
@@ -368,24 +369,80 @@
     .controls select, .controls button { width: 100%; padding: 8px 8px; font-size: 0.82rem; }
     #openDexBtn { grid-column: 1 / -1; }
 
-    main { padding: 12px 10px 48px; }
-    .status-bar { padding: 10px 12px; gap: 6px; }
-    .status-info { gap: 10px; font-size: 0.84rem; }
+    main { padding: 10px 10px 44px; }
+    .status-bar { padding: 9px 12px; gap: 6px; margin-bottom: 12px; }
+    .status-info { gap: 10px; font-size: 0.82rem; }
 
-    .search-box-wrap { flex-direction: column; }
-    #guessInput { font-size: 16px; padding: 11px 12px; }
-    #submitGuessBtn { width: 100%; padding: 11px; font-size: 0.95rem; }
-    .ac-item { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .search-area { margin-bottom: 12px; }
+    .search-box-wrap { flex-direction: column; gap: 6px; }
+    #guessInput { font-size: 16px; padding: 10px 12px; }
+    #submitGuessBtn { width: 100%; padding: 9px; font-size: 0.92rem; }
+    .ac-item { flex-direction: column; align-items: flex-start; gap: 3px; padding: 8px 12px; }
 
-    .board-wrap { -webkit-overflow-scrolling: touch; }
-    table.guess-table { min-width: 640px; }
-    table.guess-table th { font-size: 0.76rem; padding: 8px 6px; }
-    table.guess-table td { padding: 7px 5px; }
-    .cell-box { padding: 6px 4px; font-size: 0.8rem; min-height: 42px; }
-    .cell-sub { font-size: 0.68rem; }
-    .card-title-cell { padding-left: 10px !important; }
-    .card-title-cell .c-name { font-size: 0.88rem; }
-    .card-title-cell .c-desc { font-size: 0.7rem; }
+    /* 横スクロールを廃止し、1回答ごとのコンパクトブロックに変換 */
+    .board-wrap {
+      overflow-x: visible;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+    }
+    table.guess-table,
+    table.guess-table tbody {
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+    table.guess-table thead { display: none; }
+    table.guess-table tr {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    table.guess-table td {
+      display: block;
+      padding: 0;
+      border: none;
+      text-align: center;
+    }
+    table.guess-table td.card-title-cell {
+      grid-column: 1 / -1;
+      text-align: left !important;
+      padding: 0 2px 6px !important;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 1px;
+    }
+    .card-title-cell .c-name { font-size: 0.9rem; line-height: 1.3; }
+    .card-title-cell .c-desc { font-size: 0.7rem; line-height: 1.35; margin-top: 2px; }
+
+    table.guess-table td.cell-char { grid-column: span 2; }
+    table.guess-table td.cell-rarity { grid-column: span 2; }
+    table.guess-table td.cell-type { grid-column: span 2; }
+    table.guess-table td.cell-cost { grid-column: span 2; }
+    table.guess-table td.cell-tags { grid-column: 1 / -1; }
+
+    .col-label {
+      display: block;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.72);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+    .cell-box {
+      min-height: 40px;
+      padding: 5px 5px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      line-height: 1.2;
+    }
+    .cell-sub { font-size: 0.66rem; margin-top: 1px; line-height: 1.15; }
+
+    .legend { gap: 8px 12px; font-size: 0.75rem; margin-top: 10px; }
 
     .modal-backdrop { padding: 8px; }
     .modal { max-height: 94vh; }
@@ -1231,29 +1288,34 @@ function submitGuess(card) {
       <span class="c-name">${card.name}</span>
       <span class="c-desc">${card.desc}</span>
     </td>
-    <td>
+    <td class="cell-char">
       <div class="cell-box ${charMatch ? "hit" : "miss"}">
+        <span class="col-label">キャラ</span>
         <span>${card.char}</span>
       </div>
     </td>
-    <td>
+    <td class="cell-rarity">
       <div class="cell-box ${rarityMatch ? "hit" : "miss"}">
+        <span class="col-label">レアリティ</span>
         <span>${card.rarity}</span>
       </div>
     </td>
-    <td>
+    <td class="cell-type">
       <div class="cell-box ${typeMatch ? "hit" : "miss"}">
+        <span class="col-label">タイプ</span>
         <span>${card.type}</span>
       </div>
     </td>
-    <td>
+    <td class="cell-cost">
       <div class="cell-box ${costRes.cls}">
+        <span class="col-label">コスト</span>
         <span>${costRes.label}</span>
         <span class="cell-sub">${costRes.sub}</span>
       </div>
     </td>
-    <td>
+    <td class="cell-tags">
       <div class="cell-box ${tagRes.cls}">
+        <span class="col-label">特徴</span>
         <span style="font-size:0.8rem;">${tagRes.label}</span>
         <span class="cell-sub">${tagRes.sub}</span>
       </div>
