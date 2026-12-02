@@ -161,11 +161,12 @@
     <!-- Guess History Table / Mobile Cards -->
     <section class="w-full">
       <!-- Desktop Column Headers (md and up) -->
-      <div class="hidden md:grid grid-cols-12 gap-2 px-3 py-2.5 bg-slate-700/95 border border-slate-600 rounded-t-xl text-xs font-bold text-slate-200 text-center items-center">
+      <div class="hidden md:grid grid-cols-12 gap-1.5 px-3 py-2.5 bg-slate-700/95 border border-slate-600 rounded-t-xl text-xs font-bold text-slate-200 text-center items-center">
         <div class="col-span-3 text-left pl-2">推測カード</div>
         <div class="col-span-2">キャラクター</div>
-        <div class="col-span-2">レアリティ</div>
+        <div class="col-span-1">レアリティ</div>
         <div class="col-span-1">タイプ</div>
+        <div class="col-span-1">攻撃対象</div>
         <div class="col-span-1">コスト</div>
         <div class="col-span-1">スター</div>
         <div class="col-span-2">効果・キーワード特徴</div>
@@ -235,7 +236,7 @@
         </div>
 
         <!-- Dropdown Filters -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
           <select id="dex-filter-char" class="bg-slate-800 border border-slate-500 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-amber-400">
             <option value="ALL">キャラ: すべて</option>
             <option value="アイアンクラッド">アイアンクラッド</option>
@@ -261,7 +262,15 @@
             <option value="パワー">パワー</option>
           </select>
 
-          <select id="dex-filter-cost" class="bg-slate-800 border border-slate-500 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-amber-400">
+          <select id="dex-filter-target" class="bg-slate-800 border border-slate-500 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-amber-400">
+            <option value="ALL">攻撃対象: すべて</option>
+            <option value="単体攻撃">単体攻撃</option>
+            <option value="全体攻撃">全体攻撃</option>
+            <option value="ランダム対象">ランダム対象</option>
+            <option value="-">攻撃以外 (-)</option>
+          </select>
+
+          <select id="dex-filter-cost" class="col-span-2 sm:col-span-1 bg-slate-800 border border-slate-500 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-amber-400">
             <option value="ALL">コスト: すべて</option>
             <option value="0">0 コスト</option>
             <option value="1">1 コスト</option>
@@ -299,6 +308,7 @@
             </ul>
           </li>
           <li><strong class="text-slate-300">灰色（不一致）</strong>：一致していません。コスト・スターは正解の方が高い場合は <code class="text-white">▲ もっと高い</code>、低い場合は <code class="text-white">▼ もっと低い</code> と表示されます。</li>
+          <li><strong>攻撃対象</strong>：アタックカードは <code class="text-white">単体攻撃</code> / <code class="text-white">全体攻撃</code> / <code class="text-white">ランダム対象</code> のいずれか、アタック以外は <code class="text-white">-</code> になります。</li>
         </ul>
         <p class="text-xs text-slate-300 pt-1">
           ※マルチプレイ専用・無色・呪いカードは除外し、各キャラクター固有のカードプール（ベーシック／コモン／アンコモン／レア／エンシェント全454枚）から出題されます。
@@ -314,7 +324,7 @@
 
   <script>
     // =========================================================================
-    // Slay the Spire 2 Card Database (全5キャラ・計454枚 / スクリーンショット準拠)
+    // Slay the Spire 2 Card Database (全5キャラ・計454枚)
     // Format: [character, rarity, cost, starCost, type, name, description]
     // =========================================================================
     const RAW_CARDS = [
@@ -839,6 +849,13 @@
       return hiraToKata(str.toLowerCase().trim()).replace(/[\s・･\-－!！?？]/g, '');
     }
 
+    function extractAttackTarget(type, desc) {
+      if (type !== "アタック") return "-";
+      if (/すべての敵に/.test(desc)) return "全体攻撃";
+      if (/ランダムな敵に/.test(desc)) return "ランダム対象";
+      return "単体攻撃";
+    }
+
     function extractTags(desc, starCost) {
       const tags = [];
       if (/ダメージ/.test(desc)) tags.push("ダメージ");
@@ -872,6 +889,7 @@
 
     const ALL_CARDS = RAW_CARDS.map((row, idx) => {
       const [character, rarity, cost, starCost, type, name, description] = row;
+      const attackTarget = extractAttackTarget(type, description);
       const tags = extractTags(description, starCost);
       return {
         id: idx,
@@ -880,10 +898,11 @@
         cost,
         starCost,
         type,
+        attackTarget,
         name,
         description,
         tags,
-        searchKey: normalizeSearch(`${name} ${character} ${rarity} ${type} ${description} ${tags.join(' ')}`)
+        searchKey: normalizeSearch(`${name} ${character} ${rarity} ${type} ${attackTarget} ${description} ${tags.join(' ')}`)
       };
     });
 
@@ -1006,6 +1025,7 @@
       const charMatch = card.character === targetCard.character ? "exact" : "none";
       const rarityMatch = card.rarity === targetCard.rarity ? "exact" : "none";
       const typeMatch = card.type === targetCard.type ? "exact" : "none";
+      const targetMatch = card.attackTarget === targetCard.attackTarget ? "exact" : "none";
       const costEval = compareNumericField(card.cost, targetCard.cost);
       const starEval = compareNumericField(card.starCost, targetCard.starCost);
       const tagsEval = compareTags(card.tags, targetCard.tags);
@@ -1015,6 +1035,7 @@
         charMatch,
         rarityMatch,
         typeMatch,
+        targetMatch,
         costEval,
         starEval,
         tagsEval
@@ -1050,30 +1071,34 @@
 
       row.innerHTML = `
         <!-- Desktop Layout -->
-        <div class="hidden md:grid grid-cols-12 gap-2 items-center text-center text-xs">
+        <div class="hidden md:grid grid-cols-12 gap-1.5 items-center text-center text-xs">
           <div class="col-span-3 text-left px-2 py-1.5 rounded-lg bg-slate-800/90 border border-slate-600">
             <div class="font-bold text-sm text-white truncate">${card.name}</div>
             <div class="text-[11px] text-slate-300 truncate" title="${card.description}">${card.description}</div>
           </div>
 
-          <div class="col-span-2 py-2.5 px-1.5 rounded-lg border font-bold ${cellClass(evalRes.charMatch)}">
+          <div class="col-span-2 py-2.5 px-1 rounded-lg border font-bold truncate ${cellClass(evalRes.charMatch)}">
             ${card.character}
           </div>
 
-          <div class="col-span-2 py-2.5 px-1.5 rounded-lg border font-bold ${cellClass(evalRes.rarityMatch)}">
+          <div class="col-span-1 py-2.5 px-0.5 rounded-lg border font-bold text-[11px] truncate ${cellClass(evalRes.rarityMatch)}">
             ${card.rarity}
           </div>
 
-          <div class="col-span-1 py-2.5 px-1 rounded-lg border font-bold ${cellClass(evalRes.typeMatch)}">
+          <div class="col-span-1 py-2.5 px-0.5 rounded-lg border font-bold text-[11px] ${cellClass(evalRes.typeMatch)}">
             ${card.type}
           </div>
 
-          <div class="col-span-1 py-2.5 px-1 rounded-lg border font-bold text-sm ${cellClass(evalRes.costEval.status)}">
-            ${costDisplay} <span class="text-xs ml-0.5">${evalRes.costEval.arrow}</span>
+          <div class="col-span-1 py-2.5 px-0.5 rounded-lg border font-bold text-[11px] truncate ${cellClass(evalRes.targetMatch)}">
+            ${card.attackTarget}
           </div>
 
-          <div class="col-span-1 py-2.5 px-1 rounded-lg border font-bold text-sm ${cellClass(evalRes.starEval.status)}">
-            ${starDisplay} <span class="text-xs ml-0.5">${evalRes.starEval.arrow}</span>
+          <div class="col-span-1 py-2.5 px-0.5 rounded-lg border font-bold text-sm ${cellClass(evalRes.costEval.status)}">
+            ${costDisplay}<span class="text-xs ml-0.5">${evalRes.costEval.arrow}</span>
+          </div>
+
+          <div class="col-span-1 py-2.5 px-0.5 rounded-lg border font-bold text-sm ${cellClass(evalRes.starEval.status)}">
+            ${starDisplay}<span class="text-xs ml-0.5">${evalRes.starEval.arrow}</span>
           </div>
 
           <div class="col-span-2 py-1.5 px-1.5 rounded-lg border flex flex-wrap justify-center gap-1 items-center min-h-[42px] ${cellClass(evalRes.tagsEval.status)}">
@@ -1089,18 +1114,22 @@
               <div class="text-[11px] text-slate-300 leading-snug mt-0.5">${card.description}</div>
             </div>
           </div>
-          <div class="grid grid-cols-3 gap-1.5 text-center">
+          <div class="grid grid-cols-4 gap-1.5 text-center">
             <div class="p-1.5 rounded-lg border ${cellClass(evalRes.charMatch)}">
               <div class="text-[10px] opacity-80">キャラ</div>
-              <div class="font-bold truncate">${card.character}</div>
+              <div class="font-bold text-[11px] truncate">${card.character}</div>
             </div>
             <div class="p-1.5 rounded-lg border ${cellClass(evalRes.rarityMatch)}">
-              <div class="text-[10px] opacity-80">レアリティ</div>
-              <div class="font-bold">${card.rarity}</div>
+              <div class="text-[10px] opacity-80">レア度</div>
+              <div class="font-bold text-[11px]">${card.rarity}</div>
             </div>
             <div class="p-1.5 rounded-lg border ${cellClass(evalRes.typeMatch)}">
               <div class="text-[10px] opacity-80">タイプ</div>
-              <div class="font-bold">${card.type}</div>
+              <div class="font-bold text-[11px]">${card.type}</div>
+            </div>
+            <div class="p-1.5 rounded-lg border ${cellClass(evalRes.targetMatch)}">
+              <div class="text-[10px] opacity-80">攻撃対象</div>
+              <div class="font-bold text-[11px] truncate">${card.attackTarget}</div>
             </div>
           </div>
           <div class="grid grid-cols-12 gap-1.5 text-center">
@@ -1162,8 +1191,9 @@
       }
 
       const starText = targetCard.starCost !== "-" ? ` / スター: ★${targetCard.starCost}` : "";
+      const targetText = targetCard.attackTarget !== "-" ? ` (${targetCard.attackTarget})` : "";
       resultDetail.innerHTML = `
-        <span class="font-semibold text-amber-300">[${targetCard.character} / ${targetCard.rarity} / ${targetCard.type} / コスト: ${targetCard.cost}${starText}]</span><br />
+        <span class="font-semibold text-amber-300">[${targetCard.character} / ${targetCard.rarity} / ${targetCard.type}${targetText} / コスト: ${targetCard.cost}${starText}]</span><br />
         ${targetCard.description}
       `;
     }
@@ -1205,6 +1235,7 @@
 
       autocompleteList.innerHTML = matches.map(card => {
         const starBadge = card.starCost !== "-" ? `<span class="text-amber-300 ml-1">★${card.starCost}</span>` : "";
+        const targetBadge = card.attackTarget !== "-" ? ` (${card.attackTarget})` : "";
         return `
           <button
             type="button"
@@ -1215,7 +1246,7 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="font-bold text-sm ${RARITY_STYLE[card.rarity]}">${card.name}</span>
                 <span class="px-1.5 py-0.2 rounded text-[10px] border ${CHAR_BADGE_STYLE[card.character]}">${card.character}</span>
-                <span class="text-[11px] text-slate-300">${card.type} / コスト${card.cost}${starBadge}</span>
+                <span class="text-[11px] text-slate-300">${card.type}${targetBadge} / コスト${card.cost}${starBadge}</span>
               </div>
               <div class="text-xs text-slate-300 truncate mt-0.5">${card.description}</div>
             </div>
@@ -1243,6 +1274,7 @@
     const dexFilterChar = document.getElementById("dex-filter-char");
     const dexFilterRarity = document.getElementById("dex-filter-rarity");
     const dexFilterType = document.getElementById("dex-filter-type");
+    const dexFilterTarget = document.getElementById("dex-filter-target");
     const dexFilterCost = document.getElementById("dex-filter-cost");
     const dexGrid = document.getElementById("dex-grid");
     const dexCountLabel = document.getElementById("dex-count-label");
@@ -1252,12 +1284,14 @@
       const charVal = dexFilterChar.value;
       const rarityVal = dexFilterRarity.value;
       const typeVal = dexFilterType.value;
+      const targetVal = dexFilterTarget.value;
       const costVal = dexFilterCost.value;
 
       const filtered = ALL_CARDS.filter(c => {
         if (charVal !== "ALL" && c.character !== charVal) return false;
         if (rarityVal !== "ALL" && c.rarity !== rarityVal) return false;
         if (typeVal !== "ALL" && c.type !== typeVal) return false;
+        if (targetVal !== "ALL" && c.attackTarget !== targetVal) return false;
 
         if (costVal !== "ALL") {
           if (costVal === "STAR") {
@@ -1289,6 +1323,7 @@
         const starBadge = c.starCost !== "-"
           ? `<span class="px-1.5 py-0.5 rounded bg-amber-950/80 border border-amber-500/50 text-amber-300 font-bold text-[11px]">★${c.starCost}</span>`
           : "";
+        const targetLabel = c.attackTarget !== "-" ? ` · ${c.attackTarget}` : "";
         return `
           <div class="bg-slate-800/95 border border-slate-600 rounded-xl p-3 flex flex-col justify-between gap-2 hover:border-slate-400 transition">
             <div>
@@ -1303,7 +1338,7 @@
               </div>
               <div class="flex items-center gap-1.5 mt-1 flex-wrap">
                 <span class="px-1.5 py-0.2 rounded text-[10px] border ${CHAR_BADGE_STYLE[c.character]}">${c.character}</span>
-                <span class="text-[11px] text-slate-300">${c.rarity} · ${c.type}</span>
+                <span class="text-[11px] text-slate-300">${c.rarity} · ${c.type}${targetLabel}</span>
               </div>
               <p class="text-xs text-slate-200 mt-2 leading-relaxed">${c.description}</p>
             </div>
@@ -1383,7 +1418,7 @@
     dexModal.addEventListener("click", e => {
       if (e.target === dexModal) dexModal.classList.add("hidden");
     });
-    [dexSearch, dexFilterChar, dexFilterRarity, dexFilterType, dexFilterCost].forEach(el => {
+    [dexSearch, dexFilterChar, dexFilterRarity, dexFilterType, dexFilterTarget, dexFilterCost].forEach(el => {
       el.addEventListener("input", renderDex);
       el.addEventListener("change", renderDex);
     });
