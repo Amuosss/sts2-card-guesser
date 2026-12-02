@@ -2,1243 +2,1271 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Slay the Spire 2 - カード当てクイズ (クラシックルール)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Slay the Spire 2 カード当てクイズ（全456枚・完全版）</title>
 <style>
   :root {
-    --bg-main: #0f131a;
-    --bg-panel: #18202c;
-    --bg-card: #222c3c;
-    --border-color: #344258;
-    --text-main: #f0f4f8;
-    --text-muted: #94a3b8;
-    --match-exact: #16a34a;
-    --match-partial: #ca8a04;
-    --match-miss: #334155;
-    --accent-gold: #eab308;
+    --bg: #0d1117;
+    --panel: #161b24;
+    --panel-2: #1f2633;
+    --border: #30394a;
+    --text: #f0f4f9;
+    --muted: #94a3b8;
+    --hit: #238636;
+    --hit-border: #3fb950;
+    --partial: #9e6a03;
+    --partial-border: #d29922;
+    --miss: #212836;
+    --miss-border: #384357;
+    --ironclad: #c93b2b;
+    --silent: #2c9653;
+    --regent: #e0821d;
+    --necrobinder: #8e44ad;
+    --defect: #2575c7;
   }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", sans-serif;
-    background-color: var(--bg-main);
-    color: var(--text-main);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    background: radial-gradient(circle at top, #182030 0%, var(--bg) 75%);
+    color: var(--text);
+    min-height: 100vh;
     line-height: 1.5;
-    padding: 20px 12px 60px;
+    -webkit-tap-highlight-color: transparent;
   }
-
-  .container {
-    max-width: 1050px;
-    margin: 0 auto;
-  }
-
   header {
-    text-align: center;
-    margin-bottom: 20px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--border-color);
+    background: rgba(13, 17, 23, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(8px);
   }
-
-  header h1 {
-    font-size: 1.6rem;
-    letter-spacing: 0.04em;
-    color: #f8fafc;
-    margin-bottom: 6px;
-  }
-
-  header p {
-    font-size: 0.88rem;
-    color: var(--text-muted);
-  }
-
-  /* キャラクターカラー設定（高コントラスト） */
-  .char-ironclad { background-color: #991b1b; color: #ffffff; border: 1px solid #f87171; }
-  .char-silent   { background-color: #166534; color: #ffffff; border: 1px solid #4ade80; }
-  .char-regent   { background-color: #9a3412; color: #ffffff; border: 1px solid #fb923c; }
-  .char-necro    { background-color: #86198f; color: #ffffff; border: 1px solid #f0abfc; }
-  .char-defect   { background-color: #1d4ed8; color: #ffffff; border: 1px solid #60a5fa; }
-
-  /* レアリティカラー設定 */
-  .rar-basic    { background-color: #374151; color: #f9fafb; border: 1px solid #9ca3af; }
-  .rar-common   { background-color: #4b5563; color: #ffffff; border: 1px solid #d1d5db; }
-  .rar-uncommon { background-color: #0369a1; color: #ffffff; border: 1px solid #38bdf8; }
-  .rar-rare     { background-color: #b45309; color: #ffffff; border: 1px solid #facc15; }
-  .rar-ancient  { background-color: #4c1d95; color: #f5f3ff; border: 1px solid #c084fc; }
-
-  /* コントロール・検索エリア */
-  .controls-panel {
-    background-color: var(--bg-panel);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 20px;
-  }
-
-  .top-bar {
+  .header-inner {
+    max-width: 1140px;
+    margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
-    margin-bottom: 14px;
   }
-
-  .status-badge {
-    font-size: 0.9rem;
-    font-weight: bold;
-    background-color: var(--bg-card);
-    padding: 6px 12px;
-    border-radius: 6px;
-    border: 1px solid var(--border-color);
-  }
-
-  .btn-group {
+  h1 {
+    font-size: 1.2rem;
+    letter-spacing: 0.03em;
     display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
   }
-
+  .badge-count {
+    font-size: 0.78rem;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    padding: 2px 10px;
+    border-radius: 999px;
+    color: #93c5fd;
+    font-weight: 700;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  select, button, input[type="text"] {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+    font-family: inherit;
+  }
   button {
     cursor: pointer;
-    font-family: inherit;
-    font-size: 0.85rem;
-    font-weight: bold;
-    padding: 7px 14px;
-    border-radius: 6px;
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-card);
-    color: var(--text-main);
-    transition: all 0.15s ease;
+    font-weight: 600;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
   }
+  button:hover { background: #2b3547; border-color: #4f5f7d; }
+  button:active { transform: translateY(1px); }
+  button.primary { background: #1f6feb; border-color: #388bfd; color: #fff; }
+  button.primary:hover { background: #388bfd; }
+  button.danger { background: #8e2424; border-color: #da3633; color: #fff; }
+  button.danger:hover { background: #a82a2a; }
 
-  button:hover:not(:disabled) {
-    background-color: #2f3d52;
-    border-color: #64748b;
+  main {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 20px 16px 64px;
   }
-
-  button:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-
-  button.primary {
-    background-color: #2563eb;
-    border-color: #3b82f6;
-    color: #fff;
-  }
-
-  button.primary:hover:not(:disabled) {
-    background-color: #1d4ed8;
-  }
-
-  button.danger {
-    background-color: #7f1d1d;
-    border-color: #ef4444;
-    color: #fff;
-  }
-
-  button.danger:hover:not(:disabled) {
-    background-color: #991b1b;
-  }
-
-  .filter-bar {
+  .status-bar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 18px;
+    margin-bottom: 16px;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
     align-items: center;
-    margin-bottom: 14px;
-    font-size: 0.82rem;
+    justify-content: space-between;
+    gap: 12px;
   }
-
-  .filter-bar label {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background-color: var(--bg-card);
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--border-color);
-    cursor: pointer;
-    user-select: none;
+  .status-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 0.92rem;
   }
+  .status-info span strong { color: #60a5fa; }
 
-  .search-wrapper {
+  .search-area {
     position: relative;
+    margin-bottom: 18px;
   }
-
-  #searchInput {
-    width: 100%;
-    padding: 12px 14px;
+  .search-box-wrap {
+    display: flex;
+    gap: 8px;
+  }
+  #guessInput {
+    flex: 1;
     font-size: 1rem;
-    border-radius: 8px;
-    border: 2px solid var(--border-color);
-    background-color: #0b0f17;
-    color: #ffffff;
-    outline: none;
+    padding: 12px 16px;
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-radius: 10px;
   }
+  #guessInput:focus { outline: none; border-color: #388bfd; }
 
-  #searchInput:focus {
-    border-color: #3b82f6;
-  }
-
-  #searchInput:disabled {
-    opacity: 0.6;
-  }
-
-  #suggestions {
+  .autocomplete-list {
     position: absolute;
     top: calc(100% + 4px);
     left: 0;
     right: 0;
-    max-height: 320px;
+    background: #1a212e;
+    border: 1px solid #485670;
+    border-radius: 10px;
+    max-height: 340px;
     overflow-y: auto;
-    background-color: #161e2b;
-    border: 1px solid #475569;
-    border-radius: 8px;
-    z-index: 100;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+    z-index: 40;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.65);
     display: none;
   }
-
-  .suggestion-item {
+  .autocomplete-list.open { display: block; }
+  .ac-item {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 9px 12px;
-    border-bottom: 1px solid #263142;
-    cursor: pointer;
-    font-size: 0.9rem;
   }
+  .ac-item:last-child { border-bottom: none; }
+  .ac-item:hover, .ac-item.active { background: #293447; }
+  .ac-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ac-name { font-weight: 700; font-size: 0.95rem; }
+  .ac-meta { font-size: 0.8rem; color: var(--muted); }
 
-  .suggestion-item:last-child {
-    border-bottom: none;
-  }
-
-  .suggestion-item:hover, .suggestion-item.active {
-    background-color: #26354d;
-  }
-
-  .sug-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .badge {
+  .char-pill {
     display: inline-block;
-    padding: 2px 7px;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #fff;
     white-space: nowrap;
   }
+  .char-ironclad { background: var(--ironclad); }
+  .char-silent { background: var(--silent); }
+  .char-regent { background: var(--regent); color: #111; }
+  .char-necrobinder { background: var(--necrobinder); }
+  .char-defect { background: var(--defect); }
 
-  /* 結果メッセージ */
-  #resultBanner {
+  .rarity-common { color: #d8dee9; }
+  .rarity-uncommon { color: #56b6f7; }
+  .rarity-rare { color: #f6c945; }
+
+  .result-banner {
+    background: var(--panel);
+    border: 2px solid var(--hit-border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
     display: none;
-    padding: 16px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    text-align: center;
-    border: 2px solid;
+  }
+  .result-banner.lose { border-color: #da3633; }
+  .result-banner.show { display: block; }
+  .result-banner h2 { font-size: 1.15rem; margin-bottom: 6px; }
+  .answer-card-detail {
+    background: var(--panel-2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    border-left: 4px solid #f6c945;
   }
 
-  #resultBanner.win {
-    background-color: rgba(22, 163, 74, 0.2);
-    border-color: #22c55e;
-  }
-
-  #resultBanner.lose {
-    background-color: rgba(220, 38, 38, 0.2);
-    border-color: #ef4444;
-  }
-
-  #resultBanner h2 {
-    font-size: 1.25rem;
-    margin-bottom: 6px;
-  }
-
-  /* ヒントエリア */
-  .hints-box {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 12px;
-    font-size: 0.85rem;
-  }
-
-  .hint-chip {
-    background-color: #1e293b;
-    border: 1px dashed #64748b;
-    padding: 6px 12px;
-    border-radius: 6px;
-    color: #e2e8f0;
-  }
-
-  /* テーブル */
-  .table-wrapper {
+  .board-wrap {
     overflow-x: auto;
-    background-color: var(--bg-panel);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--panel);
   }
-
-  table {
+  table.guess-table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 780px;
+    min-width: 800px;
   }
-
-  th {
-    background-color: #111827;
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    font-weight: bold;
+  table.guess-table th {
+    background: #12161f;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 11px 10px;
     text-align: center;
-    padding: 10px 8px;
-    border-bottom: 1px solid var(--border-color);
-    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
   }
-
-  td {
+  table.guess-table td {
     padding: 10px 8px;
     text-align: center;
-    border-bottom: 1px solid #263244;
-    font-size: 0.88rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
     vertical-align: middle;
   }
-
-  tr:last-child td {
-    border-bottom: none;
-  }
-
   .cell-box {
-    display: inline-flex;
+    border-radius: 8px;
+    padding: 8px 6px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    border: 1px solid var(--miss-border);
+    background: var(--miss);
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 5px 10px;
-    border-radius: 6px;
-    font-weight: bold;
-    min-width: 64px;
   }
+  .cell-box.hit { background: var(--hit); border-color: var(--hit-border); color: #fff; }
+  .cell-box.partial { background: var(--partial); border-color: var(--partial-border); color: #fff; }
+  .cell-sub { font-size: 0.72rem; font-weight: 500; opacity: 0.92; margin-top: 2px; }
+  .col-label { display: none; }
 
-  .match-exact {
-    background-color: var(--match-exact);
-    color: #ffffff;
-    border: 1px solid #4ade80;
-  }
-
-  .match-partial {
-    background-color: var(--match-partial);
-    color: #ffffff;
-    border: 1px solid #facc15;
-  }
-
-  .match-miss {
-    background-color: var(--match-miss);
-    color: #e2e8f0;
-    border: 1px solid #475569;
-  }
-
-  .card-name-cell {
-    text-align: left;
-    font-weight: bold;
-  }
-
-  .effect-cell {
-    text-align: left;
-    font-size: 0.8rem;
-    color: #cbd5e1;
-    max-width: 280px;
-  }
+  .card-title-cell { text-align: left !important; padding-left: 14px !important; }
+  .card-title-cell .c-name { font-weight: 700; font-size: 0.96rem; display: block; }
+  .card-title-cell .c-desc { font-size: 0.76rem; color: var(--muted); display: block; margin-top: 2px; }
 
   .legend {
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
-    justify-content: center;
-    margin-top: 16px;
-    font-size: 0.8rem;
-    color: var(--text-muted);
+    margin-top: 14px;
+    font-size: 0.82rem;
+    color: var(--muted);
   }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .dot.hit { background: var(--hit); border: 1px solid var(--hit-border); }
+  .dot.partial { background: var(--partial); border: 1px solid var(--partial-border); }
+  .dot.miss { background: var(--miss); border: 1px solid var(--miss-border); }
 
-  .legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .legend-dot {
-    width: 14px;
-    height: 14px;
-    border-radius: 3px;
-    display: inline-block;
-  }
-
-  /* 図鑑モーダル */
-  .modal-overlay {
-    display: none;
+  /* Modal */
+  .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.78);
-    z-index: 200;
-    padding: 20px;
-    overflow-y: auto;
+    background: rgba(0,0,0,0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
   }
-
-  .modal-content {
-    max-width: 960px;
-    margin: 20px auto;
-    background-color: var(--bg-panel);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 20px;
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 1100px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
-
   .modal-header {
+    padding: 14px 18px;
+    background: #12161f;
+    border-bottom: 1px solid var(--border);
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .compendium-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    justify-content: space-between;
     gap: 10px;
-    max-height: 65vh;
-    overflow-y: auto;
-    padding-right: 4px;
   }
-
-  .comp-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 10px;
-    font-size: 0.82rem;
-  }
-
-  .comp-card-header {
+  .modal-filters {
+    padding: 12px 18px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
     align-items: center;
+  }
+  .modal-filters input[type="text"] { flex: 1; min-width: 180px; }
+  .dex-count-label { font-size: 0.84rem; color: #93c5fd; font-weight: 700; margin-left: auto; }
+  .modal-body {
+    padding: 16px 18px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 10px;
+  }
+  .dex-card {
+    background: #12161f;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .dex-card.r-rare { border-top: 3px solid #f6c945; }
+  .dex-card.r-uncommon { border-top: 3px solid #56b6f7; }
+  .dex-card.r-common { border-top: 3px solid #8c9bb0; }
+  .dex-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 6px;
-    margin-bottom: 6px;
-    font-weight: bold;
+  }
+  .dex-name { font-weight: 700; font-size: 0.94rem; }
+  .dex-cost {
+    background: #232d3f;
+    border: 1px solid #41516e;
+    border-radius: 6px;
+    padding: 1px 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .dex-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .dex-desc {
+    font-size: 0.8rem;
+    color: #d6dfeb;
+    margin-top: 2px;
+  }
+
+  /* =========================================================
+     スマホ対応（横スクロールなし・コンパクトブロック表示）
+     ========================================================= */
+  @media (max-width: 768px) {
+    header { padding: 10px 12px; position: static; }
+    h1 { font-size: 1.02rem; width: 100%; justify-content: space-between; }
+    .controls { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .controls select, .controls button { width: 100%; padding: 8px 8px; font-size: 0.82rem; }
+    #openDexBtn { grid-column: 1 / -1; }
+
+    main { padding: 10px 10px 44px; }
+    .status-bar { padding: 9px 12px; gap: 6px; margin-bottom: 12px; }
+    .status-info { gap: 10px; font-size: 0.82rem; }
+
+    .search-area { margin-bottom: 12px; }
+    .search-box-wrap { flex-direction: column; gap: 6px; }
+    #guessInput { font-size: 16px; padding: 10px 12px; }
+    #submitGuessBtn { width: 100%; padding: 9px; font-size: 0.92rem; }
+    .ac-item { flex-direction: column; align-items: flex-start; gap: 3px; padding: 8px 12px; }
+
+    /* 横スクロールを廃止し、1回答ごとのコンパクトブロックに変換 */
+    .board-wrap {
+      overflow-x: visible;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+    }
+    table.guess-table,
+    table.guess-table tbody {
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+    table.guess-table thead { display: none; }
+    table.guess-table tr {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    table.guess-table td {
+      display: block;
+      padding: 0;
+      border: none;
+      text-align: center;
+    }
+    table.guess-table td.card-title-cell {
+      grid-column: 1 / -1;
+      text-align: left !important;
+      padding: 0 2px 6px !important;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 1px;
+    }
+    .card-title-cell .c-name { font-size: 0.9rem; line-height: 1.3; }
+    .card-title-cell .c-desc { font-size: 0.7rem; line-height: 1.35; margin-top: 2px; }
+
+    table.guess-table td.cell-char { grid-column: span 2; }
+    table.guess-table td.cell-rarity { grid-column: span 2; }
+    table.guess-table td.cell-type { grid-column: span 2; }
+    table.guess-table td.cell-cost { grid-column: span 2; }
+    table.guess-table td.cell-tags { grid-column: 1 / -1; }
+
+    .col-label {
+      display: block;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.72);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+    .cell-box {
+      min-height: 40px;
+      padding: 5px 5px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      line-height: 1.2;
+    }
+    .cell-sub { font-size: 0.66rem; margin-top: 1px; line-height: 1.15; }
+
+    .legend { gap: 8px 12px; font-size: 0.75rem; margin-top: 10px; }
+
+    .modal-backdrop { padding: 8px; }
+    .modal { max-height: 94vh; }
+    .modal-header { padding: 10px 12px; font-size: 0.92rem; }
+    .modal-filters { padding: 10px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .modal-filters input[type="text"] { grid-column: 1 / -1; font-size: 16px; }
+    .dex-count-label { grid-column: 1 / -1; margin-left: 0; text-align: right; }
+    .modal-body { padding: 10px 12px; grid-template-columns: 1fr; -webkit-overflow-scrolling: touch; }
   }
 </style>
 </head>
 <body>
 
-<div class="container">
-  <header>
-    <h1>Slay the Spire 2 カード当てクイズ</h1>
-    <p>全454枚収録 / キャラクター・レアリティ・コスト・カテゴリー・キーワードから正解の1枚を推理しよう</p>
-  </header>
-
-  <div id="resultBanner"></div>
-
-  <div class="controls-panel">
-    <div class="top-bar">
-      <div class="status-badge">
-        試行回数: <span id="attemptCount">0</span> 回 | 対象プール: <span id="poolCount">454</span> 枚
-      </div>
-      <div class="btn-group">
-        <button id="hintBtn">ヒントを見る (3回〜)</button>
-        <button id="compendiumBtn">収録カード一覧</button>
-        <button id="giveUpBtn" class="danger">ギブアップ</button>
-        <button id="newGameBtn" class="primary">新しい問題</button>
-      </div>
+<header>
+  <div class="header-inner">
+    <h1>Slay the Spire 2 カード当てクイズ <span class="badge-count" id="totalBadge">全456枚</span></h1>
+    <div class="controls">
+      <select id="charFilter" title="出題キャラクター絞り込み">
+        <option value="ALL">出題：全キャラ（456枚）</option>
+        <option value="アイアンクラッド">アイアンクラッドのみ（91枚）</option>
+        <option value="サイレント">サイレントのみ（91枚）</option>
+        <option value="リージェント">リージェントのみ（91枚）</option>
+        <option value="ネクロバインダー">ネクロバインダーのみ（91枚）</option>
+        <option value="ディフェクト">ディフェクトのみ（92枚）</option>
+      </select>
+      <select id="modeSelect" title="回答回数ルール">
+        <option value="10">10回制限モード</option>
+        <option value="999">無制限モード</option>
+      </select>
+      <button class="primary" id="newGameBtn">新しいお題</button>
+      <button class="danger" id="giveUpBtn">降参する</button>
+      <button id="openDexBtn">カード図鑑</button>
     </div>
+  </div>
+</header>
 
-    <div class="filter-bar" id="charFilters">
-      <span style="color: var(--text-muted); font-weight: bold;">出題対象:</span>
-      <label><input type="checkbox" value="アイアンクラッド" checked> アイアンクラッド (90)</label>
-      <label><input type="checkbox" value="サイレント" checked> サイレント (91)</label>
-      <label><input type="checkbox" value="リージェント" checked> リージェント (91)</label>
-      <label><input type="checkbox" value="ネクロバインダー" checked> ネクロバインダー (91)</label>
-      <label><input type="checkbox" value="ディフェクト" checked> ディフェクト (91)</label>
+<main>
+  <div class="status-bar">
+    <div class="status-info">
+      <span>試行回数: <strong id="attemptText">0 / 10</strong></span>
+      <span>対象プール: <strong id="poolText">全キャラ (456枚)</strong></span>
+      <span>連勝数: <strong id="streakText">0</strong></span>
     </div>
-
-    <div class="search-wrapper">
-      <input type="text" id="searchInput" placeholder="カード名を入力（ひらがな・カタカナ・漢字対応）..." autocomplete="off">
-      <div id="suggestions"></div>
+    <div style="font-size:0.82rem; color:var(--muted);">
+      ひらがな・カタカナ・効果語句で検索可能
     </div>
-
-    <div class="hints-box" id="hintsBox"></div>
   </div>
 
-  <div class="table-wrapper">
-    <table>
+  <div class="result-banner" id="resultBanner">
+    <h2 id="resultTitle"></h2>
+    <p id="resultSub"></p>
+    <div class="answer-card-detail" id="answerDetail"></div>
+  </div>
+
+  <div class="search-area">
+    <div class="search-box-wrap">
+      <input type="text" id="guessInput" placeholder="カード名を入力（例：ストライク、おにび、アドレナリン…）" autocomplete="off">
+      <button class="primary" id="submitGuessBtn">回答</button>
+    </div>
+    <div class="autocomplete-list" id="acList"></div>
+  </div>
+
+  <div class="board-wrap">
+    <table class="guess-table">
       <thead>
         <tr>
-          <th>#</th>
-          <th style="text-align:left;">カード名</th>
-          <th>キャラクター</th>
-          <th>レアリティ</th>
-          <th>コスト</th>
-          <th>カテゴリー</th>
-          <th>効果キーワード</th>
-          <th style="text-align:left;">カード効果</th>
+          <th style="width:28%; text-align:left; padding-left:14px;">推測カード</th>
+          <th style="width:14%;">キャラクター</th>
+          <th style="width:12%;">レアリティ</th>
+          <th style="width:11%;">タイプ</th>
+          <th style="width:11%;">コスト</th>
+          <th style="width:24%;">効果・キーワード特徴</th>
         </tr>
       </thead>
-      <tbody id="guessTableBody">
-        <tr>
-          <td colspan="8" style="padding: 28px; color: var(--text-muted);">
-            上の検索ボックスからカードを選んで推測を開始してください。
-          </td>
-        </tr>
-      </tbody>
+      <tbody id="guessBody"></tbody>
     </table>
   </div>
 
   <div class="legend">
-    <div class="legend-item"><span class="legend-dot" style="background:var(--match-exact);"></span> 完全一致</div>
-    <div class="legend-item"><span class="legend-dot" style="background:var(--match-partial);"></span> 部分一致 / コスト差1</div>
-    <div class="legend-item"><span class="legend-dot" style="background:var(--match-miss);"></span> 不一致（▲＝正解がより高い / ▼＝正解がより低い）</div>
+    <div class="legend-item"><span class="dot hit"></span> 完全一致</div>
+    <div class="legend-item"><span class="dot partial"></span> 部分一致（コスト±1／特徴タグが1つ以上共通）</div>
+    <div class="legend-item"><span class="dot miss"></span> 不一致（コストは ▲高い / ▼低い で方向表示）</div>
   </div>
-</div>
+</main>
 
-<!-- カード一覧モーダル -->
-<div class="modal-overlay" id="compendiumModal">
-  <div class="modal-content">
+<!-- カード図鑑モーダル -->
+<div class="modal-backdrop" id="dexModal">
+  <div class="modal">
     <div class="modal-header">
-      <h2 style="font-size: 1.15rem;">収録カード一覧 (<span id="compFilteredCount">454</span>枚)</h2>
-      <button id="closeModalBtn">閉じる</button>
+      <strong style="font-size:1.05rem;">Slay the Spire 2 カード図鑑（キャラ → レアリティ → コスト順）</strong>
+      <button id="closeDexBtn">閉じる ✕</button>
     </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-      <input type="text" id="compSearchInput" placeholder="カード名や効果で検索（ひらがなOK）..." style="flex:1; min-width:200px; padding:8px 10px; border-radius:6px; border:1px solid var(--border-color); background:#0b0f17; color:#fff;">
-      <select id="compCharSelect" style="padding:8px; border-radius:6px; border:1px solid var(--border-color); background:#0b0f17; color:#fff;">
-        <option value="">全キャラクター</option>
-        <option value="アイアンクラッド">アイアンクラッド</option>
-        <option value="サイレント">サイレント</option>
-        <option value="リージェント">リージェント</option>
-        <option value="ネクロバインダー">ネクロバインダー</option>
-        <option value="ディフェクト">ディフェクト</option>
+    <div class="modal-filters">
+      <input type="text" id="dexSearch" placeholder="カード名・効果テキストで検索...">
+      <select id="dexChar">
+        <option value="ALL">全キャラ</option>
+        <option value="アイアンクラッド">アイアンクラッド (91)</option>
+        <option value="サイレント">サイレント (91)</option>
+        <option value="リージェント">リージェント (91)</option>
+        <option value="ネクロバインダー">ネクロバインダー (91)</option>
+        <option value="ディフェクト">ディフェクト (92)</option>
       </select>
-      <select id="compRarSelect" style="padding:8px; border-radius:6px; border:1px solid var(--border-color); background:#0b0f17; color:#fff;">
-        <option value="">全レアリティ</option>
-        <option value="ベーシック">ベーシック</option>
+      <select id="dexRarity">
+        <option value="ALL">全レアリティ</option>
         <option value="コモン">コモン</option>
         <option value="アンコモン">アンコモン</option>
         <option value="レア">レア</option>
-        <option value="エンシェント">エンシェント</option>
       </select>
+      <select id="dexType">
+        <option value="ALL">全タイプ</option>
+        <option value="アタック">アタック</option>
+        <option value="スキル">スキル</option>
+        <option value="パワー">パワー</option>
+      </select>
+      <select id="dexCost">
+        <option value="ALL">全コスト</option>
+        <option value="0">0</option>
+        <option value="X">X</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="9">9</option>
+        <option value="12">12</option>
+      </select>
+      <span class="dex-count-label" id="dexCountLabel">表示: 456枚</span>
     </div>
-    <div class="compendium-grid" id="compendiumGrid"></div>
+    <div class="modal-body" id="dexGrid"></div>
   </div>
 </div>
 
 <script>
-// [キャラクター, レアリティ, コスト, カテゴリー, カード名, 効果]
+// =========================================================================
+// スクリーンショット全25枚準拠・完全カードデータベース（全456枚）
+// 配列フォーマット: [キャラ, レアリティ, コスト, タイプ, カード名, 効果文]
+// =========================================================================
 const RAW_CARDS = [
-  // ================= 1. アイアンクラッド (全90枚) =================
-  // --- ベーシック (3枚) ---
-  ["アイアンクラッド", "ベーシック", "1", "アタック", "ストライク", "6ダメージを与える。"],
-  ["アイアンクラッド", "ベーシック", "2", "アタック", "強打", "8ダメージを与える。弱体2を付与する。"],
-  ["アイアンクラッド", "ベーシック", "1", "スキル", "防御", "5ブロックを得る。"],
-
-  // --- コモン (20枚) ---
-  ["アイアンクラッド", "コモン", "1", "スキル", "挑発", "6ブロックを得る。弱体1を付与する。"],
+  // ================= 1. アイアンクラッド (91枚) =================
+  ["アイアンクラッド", "コモン", "0", "アタック", "悪意", "5ダメージを与える。このターン、HPを失っていた場合、2回攻撃する。"],
+  ["アイアンクラッド", "コモン", "0", "アタック", "怒り", "6ダメージを与える。このカードのコピーを1枚捨て札に加える。"],
+  ["アイアンクラッド", "コモン", "0", "アタック", "ごろつき", "4ダメージを与える。対象の敵に付与している弱体1につき、追加で2ダメージを与える。"],
+  ["アイアンクラッド", "コモン", "1", "アタック", "アイアンウェーブ", "5ブロックを得る。5ダメージを与える。"],
+  ["アイアンクラッド", "コモン", "1", "アタック", "解体", "8ダメージを与える。敵が弱体状態の時、2回攻撃になる。"],
+  ["アイアンクラッド", "コモン", "1", "アタック", "血路を開く", "HPを1失う。すべての敵に9ダメージを与える。"],
+  ["アイアンクラッド", "コモン", "1", "アタック", "サンダークラップ", "すべての敵に4ダメージを与え、弱体1を付与する。"],
+  ["アイアンクラッド", "コモン", "1", "アタック", "ストライク", "6ダメージを与える。"],
+  ["アイアンクラッド", "コモン", "1", "アタック", "セットアップストライク", "7ダメージを与える。ターン終了時まで筋力3を得る。"],
+  ["アイアンクラッド", "コモン", "1", "アタック", "ソードブーメラン", "ランダムな敵に3ダメージを3回与える。"],
+  ["アイアンクラッド", "コモン", "1", "アタック", "ツインストライク", "5ダメージを2回与える。"],
+  ["アイアンクラッド", "コモン", "1", "アタック", "破砕", "20ダメージを与える。弱体5を付与する。"],
+  ["アイアンクラッド", "コモン", "1", "アタック", "ヘッドバット", "9ダメージを与える。捨て札のカードを1枚山札の一番上に置く。"],
+  ["アイアンクラッド", "コモン", "1", "アタック", "ボディスラム", "自身のブロック値に等しいダメージを与える。"],
   ["アイアンクラッド", "コモン", "1", "アタック", "ポンメルストライク", "9ダメージを与える。カードを1枚引く。"],
   ["アイアンクラッド", "コモン", "1", "スキル", "受け流し", "8ブロックを得る。カードを1枚引く。"],
-  ["アイアンクラッド", "コモン", "1", "スキル", "身震い", "弱体3を付与する。廃棄。"],
-  ["アイアンクラッド", "コモン", "0", "アタック", "怒り", "6ダメージを与える。このカードのコピーを1枚捨て札に加える。"],
-  ["アイアンクラッド", "コモン", "2", "アタック", "パーフェクトストライク", "6ダメージを与える。名前に「ストライク」を含むすべてのカード1枚につき、追加で2ダメージを与える。"],
-  ["アイアンクラッド", "コモン", "1", "アタック", "ヘッドバット", "9ダメージを与える。捨て札のカードを1枚山札の一番上に置く。"],
-  ["アイアンクラッド", "コモン", "1", "スキル", "不屈の闘志", "7ブロックを得る。ランダムなカードを1枚廃棄する。"],
-  ["アイアンクラッド", "コモン", "1", "アタック", "血路を開く", "HPを1失う。すべての敵に9ダメージを与える。"],
-  ["アイアンクラッド", "コモン", "2", "スキル", "血の壁", "HPを2失う。16ブロックを得る。"],
-  ["アイアンクラッド", "コモン", "1", "アタック", "溶岩の拳", "10ダメージを与える。敵の弱体を2倍にする。廃棄。"],
   ["アイアンクラッド", "コモン", "1", "スキル", "武装", "5ブロックを得る。手札のカードを1枚アップグレードする。"],
-  ["アイアンクラッド", "コモン", "1", "アタック", "ツインストライク", "5ダメージを2回与える。"],
-  ["アイアンクラッド", "コモン", "1", "アタック", "アイアンウェーブ", "5ブロックを得る。5ダメージを与える。"],
-  ["アイアンクラッド", "コモン", "1", "アタック", "ソードブーメラン", "ランダムな敵に3ダメージを3回与える。"],
-  ["アイアンクラッド", "コモン", "1", "アタック", "セットアップストライク", "7ダメージを与える。ターン終了時まで筋力3を得る。"],
-  ["アイアンクラッド", "コモン", "1", "アタック", "サンダークラップ", "すべての敵に4ダメージを与え、弱体1を付与する。"],
-  ["アイアンクラッド", "コモン", "1", "アタック", "ボディスラム", "自身のブロック値に等しいダメージを与える。"],
-  ["アイアンクラッド", "コモン", "2", "アタック", "黒焦げ", "18ダメージを与える。ランダムなカードを1枚廃棄する。"],
-  ["アイアンクラッド", "コモン", "1", "スキル", "荒廃", "山札の一番上にあるカードをプレイし、それを廃棄する。"],
+  ["アイアンクラッド", "コモン", "1", "スキル", "不屈の闘志", "7ブロックを得る。ランダムなカードを1枚廃棄する。"],
+  ["アイアンクラッド", "コモン", "1", "スキル", "防御", "5ブロックを得る。"],
+  ["アイアンクラッド", "コモン", "1", "スキル", "身震い", "弱体3を付与する。廃棄。"],
+  ["アイアンクラッド", "コモン", "2", "アタック", "強打", "8ダメージを与える。弱体2を付与する。"],
+  ["アイアンクラッド", "コモン", "2", "アタック", "パーフェクトストライク", "6ダメージを与える。名前に「ストライク」を含むすべてのカード1枚につき、追加で2ダメージを与える。"],
+  ["アイアンクラッド", "コモン", "2", "スキル", "戦いのドラム", "カードを2枚引く。このカードを廃棄した時、エナジー2を得る。"],
 
-  // --- アンコモン (38枚) ---
-  ["アイアンクラッド", "アンコモン", "0", "スキル", "バトルトランス", "カードを3枚引く。このターン、追加でカードを引くことができない。"],
-  ["アイアンクラッド", "アンコモン", "2", "アタック", "アッパーカット", "13ダメージを与える。脱力1を付与する。弱体1を付与する。"],
-  ["アイアンクラッド", "アンコモン", "2", "スキル", "炎の障壁", "12ブロックを得る。このターン、攻撃を受けるたび、攻撃した敵に4ダメージを与える。"],
-  ["アイアンクラッド", "アンコモン", "1", "スキル", "巨人", "4ブロックを得る。このターン、弱体中の敵から受けるダメージが50%減少する。"],
-  ["アイアンクラッド", "アンコモン", "2", "アタック", "俺と戦え！", "5ダメージを2回与える。筋力3を得る。敵は筋力1を得る。"],
-  ["アイアンクラッド", "アンコモン", "2", "アタック", "冷酷", "14ダメージを与える。次にプレイするアタックのコストは0。"],
-  ["アイアンクラッド", "アンコモン", "1", "パワー", "無慈悲", "弱体中の敵は、追加で25%のダメージを受ける。"],
-  ["アイアンクラッド", "アンコモン", "0", "アタック", "ごろつき", "4ダメージを与える。対象の敵に付与している弱体1につき、追加で2ダメージを与える。"],
-  ["アイアンクラッド", "アンコモン", "0", "スキル", "瀉血", "HPを3失う。エナジー2を得る。"],
+  ["アイアンクラッド", "アンコモン", "0", "アタック", "アウトレイジ", "9ダメージを与える。すべてのプレイヤーの捨て札にこのカードのコピーを加える。"],
+  ["アイアンクラッド", "アンコモン", "0", "アタック", "契約の終わり", "廃棄札にカードが3枚以上ある場合、すべての敵に18ダメージを与える。"],
+  ["アイアンクラッド", "アンコモン", "0", "スキル", "悪魔の盾", "HPを1失う。他のプレイヤー1人に、自身のブロックと同じブロックを与える。廃棄。"],
   ["アイアンクラッド", "アンコモン", "0", "スキル", "激怒", "このターン、アタックをプレイするたび、3ブロックを得る。"],
-  ["アイアンクラッド", "アンコモン", "1", "アタック", "解体", "8ダメージを与える。敵が弱体状態の時、2回攻撃になる。"],
-  ["アイアンクラッド", "アンコモン", "3", "アタック", "脳天割り", "32ダメージを与える。"],
-  ["アイアンクラッド", "アンコモン", "1", "パワー", "ストーンアーマー", "プレート4を得る。"],
-  ["アイアンクラッド", "アンコモン", "3", "アタック", "踏みつけ", "すべての敵に12ダメージを与える。このターンにプレイしたアタック1枚につき、コストが1減少する。"],
+  ["アイアンクラッド", "アンコモン", "0", "スキル", "瀉血", "HPを3失う。エナジー2を得る。"],
+  ["アイアンクラッド", "アンコモン", "0", "スキル", "焼印", "HPを1失う。カードを1枚廃棄する。筋力1を得る。"],
+  ["アイアンクラッド", "アンコモン", "0", "スキル", "バトルトランス", "カードを3枚引く。このターン、追加でカードを引くことができない。"],
+  ["アイアンクラッド", "アンコモン", "1", "アタック", "アッシュストライク", "6ダメージを与える。廃棄札にあるカード1枚につき、追加で3ダメージを与える。"],
+  ["アイアンクラッド", "アンコモン", "1", "アタック", "ぶんどる", "6ダメージを与える。アタック以外のカードを引くまで、カードを引く。"],
+  ["アイアンクラッド", "アンコモン", "1", "アタック", "ヘモキネシス", "HPを2失う。15ダメージを与える。"],
+  ["アイアンクラッド", "アンコモン", "1", "アタック", "猛火", "すべての敵に2ダメージを4回与える。"],
+  ["アイアンクラッド", "アンコモン", "1", "アタック", "溶岩の拳", "10ダメージを与える。敵の弱体を2倍にする。廃棄。"],
+  ["アイアンクラッド", "アンコモン", "1", "アタック", "ランページ", "10ダメージを与える。この戦闘中、このカードのダメージが5増加する。"],
+  ["アイアンクラッド", "アンコモン", "1", "スキル", "荒廃", "山札の一番上にあるカードをプレイし、それを廃棄する。"],
   ["アイアンクラッド", "アンコモン", "1", "スキル", "イービルアイ", "8ブロックを得る。このターン、カードを廃棄している場合、さらに8ブロックを得る。"],
-  ["アイアンクラッド", "アンコモン", "1", "パワー", "発火", "筋力2を得る。"],
+  ["アイアンクラッド", "アンコモン", "1", "スキル", "威圧", "弱体1を付与する。対象の敵に付与している弱体1につき、筋力1を得る。廃棄。"],
+  ["アイアンクラッド", "アンコモン", "1", "スキル", "巨人", "4ブロックを得る。このターン、弱体中の敵から受けるダメージが50%減少する。"],
+  ["アイアンクラッド", "アンコモン", "1", "スキル", "焦熱の契約", "カードを1枚廃棄する。カードを2枚引く。"],
+  ["アイアンクラッド", "アンコモン", "1", "スキル", "セカンドウィンド", "手札にあるアタック以外のカードをすべて廃棄する。廃棄したカード1枚につき、ブロック5を得る。"],
+  ["アイアンクラッド", "アンコモン", "1", "スキル", "挑発", "6ブロックを得る。弱体1を付与する。"],
   ["アイアンクラッド", "アンコモン", "1", "スキル", "忘れられし儀式", "エナジー3を得る。廃棄。"],
   ["アイアンクラッド", "アンコモン", "1", "パワー", "インフェルノ", "ターン開始時、HPを1失う。自身のターンにHPを失うたび、すべての敵に6ダメージを与える。"],
-  ["アイアンクラッド", "アンコモン", "2", "スキル", "ブレイズ", "他のプレイヤー1人に筋力5を与える。"],
-  ["アイアンクラッド", "アンコモン", "1", "スキル", "焦熱の契約", "カードを1枚廃棄する。カードを2枚引く。"],
-  ["アイアンクラッド", "アンコモン", "X", "アタック", "旋風刃", "すべての敵に5ダメージをX回与える。"],
-  ["アイアンクラッド", "アンコモン", "1", "アタック", "アッシュストライク", "6ダメージを与える。廃棄札にあるカード1枚につき、追加で3ダメージを与える。"],
-  ["アイアンクラッド", "アンコモン", "2", "パワー", "暴走", "ターン終了時、手札にあるランダムなアタック1枚を、ランダムな敵にプレイする。"],
-  ["アイアンクラッド", "アンコモン", "1", "パワー", "無痛", "カードが廃棄されるたび、3ブロックを得る。"],
-  ["アイアンクラッド", "アンコモン", "1", "スキル", "セカンドウィンド", "手札にあるアタック以外のカードをすべて廃棄する。廃棄したカード1枚につき、ブロック5を得る。"],
-  ["アイアンクラッド", "アンコモン", "0", "アタック", "アウトレイジ", "9ダメージを与える。すべてのプレイヤーの捨て札にこのカードのコピーを加える。"],
-  ["アイアンクラッド", "アンコモン", "1", "スキル", "非道の刃", "ランダムなアタックを1枚手札に加える。このターン、それはコストを支払わずにプレイできる。廃棄。"],
-  ["アイアンクラッド", "アンコモン", "1", "パワー", "残忍", "弱体を付与するたび、カードを1枚引く。"],
-  ["アイアンクラッド", "アンコモン", "1", "アタック", "ぶんどる", "6ダメージを与える。アタック以外のカードを引くまで、カードを引く。"],
+  ["アイアンクラッド", "アンコモン", "1", "パワー", "ストーンアーマー", "プレート4を得る。"],
   ["アイアンクラッド", "アンコモン", "1", "パワー", "血の沸騰", "自身のターンにHPを失うたび、筋力1を得る。"],
+  ["アイアンクラッド", "アンコモン", "1", "パワー", "発火", "筋力2を得る。"],
+  ["アイアンクラッド", "アンコモン", "1", "パワー", "無痛", "カードが廃棄されるたび、3ブロックを得る。"],
+  ["アイアンクラッド", "アンコモン", "2", "アタック", "アッパーカット", "13ダメージを与える。脱力1を付与する。弱体1を付与する。"],
+  ["アイアンクラッド", "アンコモン", "2", "アタック", "鬼火", "手札をすべて廃棄する。廃棄したカード1枚につき、7ダメージを与える。廃棄。"],
+  ["アイアンクラッド", "アンコモン", "2", "アタック", "黒焦げ", "18ダメージを与える。ランダムなカードを1枚廃棄する。"],
+  ["アイアンクラッド", "アンコモン", "2", "アタック", "八つ裂き", "5ダメージを与える。この戦闘でHPを失った回数分、追加で攻撃する。"],
+  ["アイアンクラッド", "アンコモン", "2", "アタック", "冷酷", "14ダメージを与える。次にプレイするアタックのコストは0。"],
+  ["アイアンクラッド", "アンコモン", "2", "スキル", "炎の障壁", "12ブロックを得る。このターン、攻撃を受けるたび、攻撃した敵に4ダメージを与える。"],
+  ["アイアンクラッド", "アンコモン", "2", "スキル", "血の壁", "HPを2失う。16ブロックを得る。"],
+  ["アイアンクラッド", "アンコモン", "2", "スキル", "ブレイズ", "他のプレイヤー1人に筋力5を与える。"],
+  ["アイアンクラッド", "アンコモン", "2", "パワー", "闇の抱擁", "カードが廃棄されるたび、カードを1枚引く。"],
+  ["アイアンクラッド", "アンコモン", "3", "アタック", "切り刻み", "20ダメージを与える。ターン終了時まで敵は筋力10を失う。"],
+  ["アイアンクラッド", "アンコモン", "3", "アタック", "踏みつけ", "すべての敵に12ダメージを与える。このターンにプレイしたアタック1枚につき、コストが1減少する。"],
   ["アイアンクラッド", "アンコモン", "3", "アタック", "彼方からの遠吠え", "すべての敵に18ダメージを与える。ターン終了時、これが廃棄札にある場合、それをプレイする。"],
-  ["アイアンクラッド", "アンコモン", "1", "アタック", "ヘモキネシス", "HPを2失う。15ダメージを与える。"],
-  ["アイアンクラッド", "アンコモン", "0", "スキル", "悪魔の盾", "HPを1失う。他のプレイヤー1人に、自身のブロックと同じブロックを与える。廃棄。"],
-  ["アイアンクラッド", "アンコモン", "1", "アタック", "ランページ", "10ダメージを与える。この戦闘中、このカードのダメージが5増加する。"],
-  ["アイアンクラッド", "アンコモン", "3", "スキル", "戦いの予感", "15Blockを得る。自身が持つStrength1につき、追加で5ブロックを得る。"],
-  ["アイアンクラッド", "アンコモン", "0", "アタック", "悪意", "5ダメージを与える。このターン、HPを失っていた場合、2回攻撃する。"],
-  ["アイアンクラッド", "アンコモン", "1", "スキル", "戦いのドラム", "カードを2枚引く。このカードを廃棄した時、エナジー2を得る。"],
-  ["アイアンクラッド", "アンコモン", "1", "パワー", "ジャグリング", "毎ターン、3枚目にプレイしたアタックのコピーを1枚手札に加える。"],
+  ["アイアンクラッド", "アンコモン", "3", "スキル", "戦いの予感", "15ブロックを得る。自身が持つ筋力1につき、追加で5ブロックを得る。"],
 
-  // --- レア (27枚) ---
   ["アイアンクラッド", "レア", "0", "スキル", "供物", "HPを6失う。エナジー2を得る。カードを3枚引く。廃棄。"],
-  ["アイアンクラッド", "レア", "2", "パワー", "盤石", "毎ターン、最初にカードからブロックを得る時、その値が2倍になる。"],
-  ["アイアンクラッド", "レア", "1", "パワー", "深紅の衣", "ターン開始時、HPを1失い、7ブロックを得る。"],
-  ["アイアンクラッド", "レア", "1", "スキル", "威圧", "弱体1を付与する。対象の敵に付与している弱体1につき、筋力1を得る。廃棄。"],
-  ["アイアンクラッド", "レア", "2", "パワー", "かがり火", "ターン開始時、エナジー1を得る。"],
-  ["アイアンクラッド", "レア", "1", "アタック", "滅多打ち", "4ダメージを2回与える。手札のランダムなアタックを1枚廃棄し、そのダメージをこれに追加する。"],
-  ["アイアンクラッド", "レア", "2", "スキル", "不動", "30ブロックを得る。廃棄。"],
-  ["アイアンクラッド", "レア", "1", "アタック", "猛火", "すべての敵に2ダメージを4回与える。"],
-  ["アイアンクラッド", "レア", "1", "スキル", "焚きつけ", "手札をすべて廃棄する。廃棄したカード1枚につきランダムなカードを1枚手札に加える。"],
-  ["アイアンクラッド", "レア", "0", "スキル", "焼印", "HPを1失う。カードを1枚廃棄する。筋力1を得る。"],
-  ["アイアンクラッド", "レア", "1", "アタック", "捕食", "10ダメージを与える。リーサル時、最大HPが3増加する。廃棄。"],
-  ["アイアンクラッド", "レア", "1", "パワー", "闘争心", "ターン開始時、捨て札にあるランダムなアタックを1枚手札に加え、それをアップグレードする。"],
-  ["アイアンクラッド", "レア", "2", "アタック", "鬼火", "手札をすべて廃棄する。廃棄したカード1枚につき、7ダメージを与える。廃棄。"],
-  ["アイアンクラッド", "レア", "12", "アタック", "ミッドナイト", "60ダメージを与える。この戦闘でいずれかのプレイヤーが廃棄したカード1枚につき、コストが1減少する。"],
-  ["アイアンクラッド", "レア", "3", "パワー", "悪魔化", "ターン開始時、筋力3を得る。"],
-  ["アイアンクラッド", "レア", "X", "スキル", "カスケード", "山札の上からX枚のカードをプレイする。"],
-  ["アイアンクラッド", "レア", "2", "スキル", "未だ倒れず", "HPを10回復する。廃棄。"],
-  ["アイアンクラッド", "レア", "3", "アタック", "切り刻み", "20ダメージを与える。ターン終了時まで敵は筋力10を失う。"],
   ["アイアンクラッド", "レア", "0", "スキル", "原始の力", "手札にあるすべてのアタックを巨大な岩に変化させる。"],
-  ["アイアンクラッド", "レア", "2", "パワー", "ジャガーノート", "ブロックを得るたび、ランダムな敵に6ダメージを与える。"],
-  ["アイアンクラッド", "レア", "0", "アタック", "契約の終わり", "廃棄札にカードが3枚以上ある場合、すべての敵に18ダメージを与える。"],
-  ["アイアンクラッド", "レア", "2", "アタック", "八つ裂き", "5ダメージを与える。この戦闘でHPを失った回数分、追加で攻撃する。"],
+  ["アイアンクラッド", "レア", "X", "アタック", "旋風刃", "すべての敵に5ダメージをX回与える。"],
+  ["アイアンクラッド", "レア", "X", "スキル", "カスケード", "山札の上からX枚のカードをプレイする。"],
+  ["アイアンクラッド", "レア", "1", "アタック", "捕食", "10ダメージを与える。リーサル時、最大HPが3増加する。廃棄。"],
+  ["アイアンクラッド", "レア", "1", "アタック", "滅多打ち", "4ダメージを2回与える。手札のランダムなアタックを1枚廃棄し、そのダメージをこれに追加する。"],
+  ["アイアンクラッド", "レア", "1", "スキル", "焚きつけ", "手札をすべて廃棄する。廃棄したカード1枚につきランダムなカードを1枚手札に加える。"],
+  ["アイアンクラッド", "レア", "1", "スキル", "非道の刃", "ランダムなアタックを1枚手札に加える。このターン、それはコストを支払わずにプレイできる。廃棄。"],
   ["アイアンクラッド", "レア", "1", "スキル", "ワン・ツーパンチ", "このターン、次にプレイするアタックをもう1回プレイする。"],
-  ["アイアンクラッド", "レア", "2", "パワー", "ヘル・レイザー", "名前に「ストライク」を含むカードを引くたび、それをランダムな敵に対して自動でプレイする。"],
-  ["アイアンクラッド", "レア", "3", "パワー", "バリケード", "ターン開始時にブロックを失わない。"],
-  ["アイアンクラッド", "レア", "2", "パワー", "闇の抱擁", "カードが廃棄されるたび、カードを1枚引く。"],
+  ["アイアンクラッド", "レア", "1", "パワー", "残忍", "弱体を付与するたび、カードを引く。"],
+  ["アイアンクラッド", "レア", "1", "パワー", "ジャグリング", "毎ターン、3枚目にプレイしたアタックのコピーを1枚手札に加える。"],
+  ["アイアンクラッド", "レア", "1", "パワー", "深紅の衣", "ターン開始時、HPを1失い、7ブロックを得る。"],
   ["アイアンクラッド", "レア", "1", "パワー", "タンク", "自身が敵から受けるダメージが50%増加する。味方が敵から受けるダメージが50%減少する。"],
+  ["アイアンクラッド", "レア", "1", "パワー", "闘争心", "ターン開始時、捨て札にあるランダムなアタックを1枚手札に加え、それをアップグレードする。"],
+  ["アイアンクラッド", "レア", "1", "パワー", "無慈悲", "弱体中の敵は、追加で25%のダメージを受ける。"],
+  ["アイアンクラッド", "レア", "2", "アタック", "俺と戦え！", "5ダメージを2回与える。筋力3を得る。敵は筋力1を得る。"],
+  ["アイアンクラッド", "レア", "2", "スキル", "不動", "30ブロックを得る。廃棄。"],
+  ["アイアンクラッド", "レア", "2", "スキル", "未だ倒れず", "HPを10回復する。廃棄。"],
+  ["アイアンクラッド", "レア", "2", "パワー", "かがり火", "ターン開始時、エナジー1を得る。"],
+  ["アイアンクラッド", "レア", "2", "パワー", "ジャガーノート", "ブロックを得るたび、ランダムな敵に6ダメージを与える。"],
+  ["アイアンクラッド", "レア", "2", "パワー", "盤石", "毎ターン、最初にカードからブロックを得る時、その値が2倍になる。"],
+  ["アイアンクラッド", "レア", "2", "パワー", "ヘル・レイザー", "名前に「ストライク」を含むカードを引くたび、それをランダムな敵に対して自動でプレイする。"],
+  ["アイアンクラッド", "レア", "2", "パワー", "暴走", "ターン終了時、手札にあるランダムなアタック1枚を、ランダムな敵にプレイする。"],
+  ["アイアンクラッド", "レア", "3", "アタック", "脳天割り", "32ダメージを与える。"],
+  ["アイアンクラッド", "レア", "3", "パワー", "悪魔化", "ターン開始時、筋力3を得る。"],
+  ["アイアンクラッド", "レア", "3", "パワー", "堕落", "スキルのコストは0。スキルをプレイするたび、それを廃棄する。"],
+  ["アイアンクラッド", "レア", "3", "パワー", "バリケード", "ターン開始時にブロックを失わない。"],
+  ["アイアンクラッド", "レア", "12", "アタック", "ミッドナイト", "60ダメージを与える。この戦闘でいずれかのプレイヤーが廃棄したカード1枚につき、コストが1減少する。"],
 
-  // --- エンシェント (2枚) ---
-  ["アイアンクラッド", "エンシェント", "3", "パワー", "堕落", "スキルのコストは0。スキルをプレイするたび、それを廃棄する。"],
-  ["アイアンクラッド", "エンシェント", "1", "アタック", "破砕", "20ダメージを与える。弱体5を付与する。"],
-
-  // ================= 2. サイレント (全91枚) =================
-  // --- ベーシック (4枚) ---
-  ["サイレント", "ベーシック", "1", "スキル", "サバイバー", "8ブロックを得る。カードを1枚捨てる。"],
-  ["サイレント", "ベーシック", "1", "アタック", "ストライク", "6ダメージを与える。"],
-  ["サイレント", "ベーシック", "0", "アタック", "無力化", "3ダメージを与える。脱力1を付与する。"],
-  ["サイレント", "ベーシック", "1", "スキル", "防御", "5ブロックを得る。"],
-
-  // --- コモン (20枚) ---
-  ["サイレント", "コモン", "1", "アタック", "リードストライク", "3ダメージを与える。ナイフを2枚手札に加える。"],
-  ["サイレント", "コモン", "1", "スキル", "バックフリップ", "5ブロックを得る。カードを2枚引く。"],
-  ["サイレント", "コモン", "2", "スキル", "蛇の噛みつき", "保留。毒7を付与する。"],
-  ["サイレント", "コモン", "1", "スキル", "外套と短剣", "6ブロックを得る。ナイフを1枚手札に加える。"],
-  ["サイレント", "コモン", "0", "スキル", "準備", "カードを1枚引く。カードを1枚捨てる。"],
-  ["サイレント", "コモン", "1", "スキル", "剣の舞", "ナイフを3枚手札に加える。廃棄。"],
-  ["サイレント", "コモン", "1", "スキル", "金切り声", "ターン終了時までずべての敵は筋力6を失う。廃棄。"],
-  ["サイレント", "コモン", "1", "スキル", "致死毒", "毒5を付与する。"],
-  ["サイレント", "コモン", "1", "アタック", "ダガースロー", "9ダメージを与える。カードを1枚引く。カードを1枚捨てる。"],
-  ["サイレント", "コモン", "0", "スキル", "ディフレクト", "4ブロックを得る。"],
-  ["サイレント", "コモン", "2", "スキル", "不可侵", "スライ。6ブロックを得る。"],
-  ["サイレント", "コモン", "1", "アタック", "五月雨ダガー", "すべての敵に4ダメージを2回与える。"],
-  ["サイレント", "コモン", "1", "スキル", "ドッジ＆ロール", "4ブロックを得る。次のターン、4ブロックを得る。"],
-  ["サイレント", "コモン", "2", "アタック", "跳弾", "スライ。ランダムな敵に3ダメージを4回与える。"],
-  ["サイレント", "コモン", "1", "アタック", "毒の一刺し", "6ダメージを与える。毒3を付与する。"],
-  ["サイレント", "コモン", "1", "アタック", "フリック・フラック", "スライ。すべての敵に7ダメージを与える。"],
-  ["サイレント", "コモン", "2", "アタック", "略奪", "15ダメージを与える。次のターン、カードを2枚引く。"],
-  ["サイレント", "コモン", "1", "アタック", "不意打ち", "8ダメージを与える。脱力1を付与する。"],
+  // ================= 2. サイレント (91枚) =================
   ["サイレント", "コモン", "0", "アタック", "スライス", "6ダメージを与える。"],
+  ["サイレント", "コモン", "0", "アタック", "無力化", "3ダメージを与える。脱力1を付与する。"],
   ["サイレント", "コモン", "0", "スキル", "機先", "ターン終了時まで敏捷2を得る。"],
+  ["サイレント", "コモン", "0", "スキル", "準備", "カードを1枚引く。カードを1枚捨てる。"],
+  ["サイレント", "コモン", "0", "スキル", "ディフレクト", "4ブロックを得る。"],
+  ["サイレント", "コモン", "1", "アタック", "五月雨ダガー", "すべての敵に4ダメージを2回与える。"],
+  ["サイレント", "コモン", "1", "アタック", "ストライク", "6ダメージを与える。"],
+  ["サイレント", "コモン", "1", "アタック", "ダガースロー", "9ダメージを与える。カードを1枚引く。カードを1枚捨てる。"],
+  ["サイレント", "コモン", "1", "アタック", "毒の一刺し", "6ダメージを与える。毒3を付与する。"],
+  ["サイレント", "コモン", "1", "アタック", "不意打ち", "8ダメージを与える。脱力1を付与する。"],
+  ["サイレント", "コモン", "1", "アタック", "フリック・フラック", "スライ。すべての敵に7ダメージを与える。"],
+  ["サイレント", "コモン", "1", "アタック", "リードストライク", "3ダメージを与える。ナイフを2枚手札に加える。"],
+  ["サイレント", "コモン", "1", "スキル", "アクロバット", "カードを3枚引く。カードを1枚捨てる。"],
+  ["サイレント", "コモン", "1", "スキル", "暗器", "カードを2枚捨てる。ナイフを2枚手札に加える。"],
+  ["サイレント", "コモン", "1", "スキル", "外套と短剣", "6ブロックを得る。ナイフを1枚手札に加える。"],
+  ["サイレント", "コモン", "1", "スキル", "サバイバー", "8ブロックを得る。カードを1枚捨てる。"],
+  ["サイレント", "コモン", "1", "スキル", "致死毒", "毒5を付与する。"],
+  ["サイレント", "コモン", "1", "スキル", "手品", "7ブロックを得る。このターン手札のスキル1枚にスライを付与する。"],
+  ["サイレント", "コモン", "1", "スキル", "ドッジ＆ロール", "4ブロックを得る。次のターン、4ブロックを得る。"],
+  ["サイレント", "コモン", "1", "スキル", "バックフリップ", "5ブロックを得る。カードを2枚引く。"],
+  ["サイレント", "コモン", "1", "スキル", "防御", "5ブロックを得る。"],
+  ["サイレント", "コモン", "2", "アタック", "ダッシュ", "10ブロックを得る。10ダメージを与える。"],
+  ["サイレント", "コモン", "2", "アタック", "跳弾", "スライ。ランダムな敵に3ダメージを4回与える。"],
 
-  // --- アンコモン (38枚) ---
-  ["サイレント", "アンコモン", "1", "パワー", "フットワーク", "敏捷2を得る。"],
-  ["サイレント", "アンコモン", "1", "パワー", "有毒ガス", "ターン開始時、すべての敵に毒2を付与する。"],
-  ["サイレント", "アンコモン", "2", "スキル", "足払い", "脱力2を付与する。11ブロックを得る。"],
-  ["サイレント", "アンコモン", "0", "スキル", "暗器", "カードを2枚捨てる。ナイフを2枚手札に加える。"],
-  ["サイレント", "アンコモン", "1", "アタック", "反響する斬撃", "すべての敵に10ダメージを与える。この効果で敵を倒すたび、同じ効果を繰り返す。"],
-  ["サイレント", "アンコモン", "0", "スキル", "脱出計画", "カードを1枚引く。スキルを引いた場合、3ブロックを得る。"],
-  ["サイレント", "アンコモン", "1", "パワー", "精度上昇", "ナイフが追加で4ダメージを与える。"],
-  ["サイレント", "アンコモン", "2", "スキル", "バウンドフラスコ", "ランダムな敵に毒3を3回付与する。"],
-  ["サイレント", "アンコモン", "1", "スキル", "アクロバット", "カードを3枚引く。カードを1枚捨てる。"],
-  ["サイレント", "アンコモン", "0", "スキル", "調合", "他のプレイヤー1人を選ぶ。このターン、そのプレイヤーのアタックがブロックされずにダメージを与えるたび、毒3を付与する。"],
-  ["サイレント", "アンコモン", "2", "アタック", "ダッシュ", "10ブロックを得る。10ダメージを与える。"],
   ["サイレント", "アンコモン", "0", "アタック", "騙し討ち", "天賦。11ダメージを与える。廃棄。"],
-  ["サイレント", "アンコモン", "1", "パワー", "無限の刃", "ターン開始時、ナイフを1枚手札に加える。"],
+  ["サイレント", "アンコモン", "0", "アタック", "研ぎ澄ました刃", "13ダメージを与える。手札にある他のカード1枚につき、ダメージが2減少する。"],
+  ["サイレント", "アンコモン", "0", "アタック", "抑圧", "天賦。11ダメージを与える。脱力3を付与する。"],
   ["サイレント", "アンコモン", "0", "スキル", "イカサマ", "手札をすべて捨てる。捨てた枚数に等しいカードを引く。廃棄。"],
-  ["サイレント", "アンコモン", "1", "パワー", "ファントムブレード", "ナイフが保留を得る。毎ターン、最初にプレイするナイフが追加で9ダメージを与える。"],
-  ["サイレント", "アンコモン", "1", "スキル", "ブラー", "5ブロックを得る。次のターン開始時にブロックを失わない。"],
-  ["サイレント", "アンコモン", "0", "スキル", "暴露", "すべてのアーティファクトとブロックを取り除く。弱体2を付与する。廃棄。"],
-  ["サイレント", "アンコモン", "2", "スキル", "毒の薄霧", "すべての敵に毒4と脱力1を付与する。"],
-  ["サイレント", "アンコモン", "2", "スキル", "ブレイド・シンフォニー", "すべてのプレイヤーの手札にナイフを2枚加える。"],
-  ["サイレント", "アンコモン", "1", "パワー", "促進剤", "毒が追加で1回発動する。"],
-  ["サイレント", "アンコモン", "1", "スキル", "バブル・バブル", "敵が毒に侵されている場合、毒9を付与する。"],
-  ["サイレント", "アンコモン", "0", "スキル", "サイドステップ", "次のターン、エナジー1を得る。"],
-  ["サイレント", "アンコモン", "2", "アタック", "急襲", "14ダメージを与える。次にプレイするスキルのコストを0にする。"],
-  ["サイレント", "アンコモン", "1", "スキル", "手品", "7ブロックを得る。このターン手札のスキル1枚にスライを付与する。"],
   ["サイレント", "アンコモン", "0", "スキル", "影隠し", "保留。このターン、他のプレイヤー1人は敏捷6を得る。"],
-  ["サイレント", "アンコモン", "1", "アタック", "フレシェット", "手札にあるスキル1枚につき、5ダメージを与える。"],
-  ["サイレント", "アンコモン", "2", "スキル", "奥の手", "ナイフを3枚手札に加える。このカードのコストが1減少する。"],
-  ["サイレント", "アンコモン", "3", "スキル", "策士", "スライ。エナジー1を得る。"],
-  ["サイレント", "アンコモン", "3", "アタック", "ピンポイント", "15ダメージを与える。このターンにプレイしたスキル1枚につき、コストが1減る。"],
+  ["サイレント", "アンコモン", "0", "スキル", "サイドステップ", "次のターン、エナジー1を得る。"],
+  ["サイレント", "アンコモン", "0", "スキル", "脱出計画", "カードを1枚引く。スキルを引いた場合、3ブロックを得る。"],
+  ["サイレント", "アンコモン", "0", "スキル", "調合", "他のプレイヤー1人を選ぶ。このターン、そのプレイヤーのアタックがブロックされずにダメージを与えるたび、毒3を付与する。"],
+  ["サイレント", "アンコモン", "0", "スキル", "暴露", "すべてのアーティファクトとブロックを取り除く。弱体2を付与する。廃棄。"],
+  ["サイレント", "アンコモン", "X", "アタック", "串刺し", "8ダメージをX回与える。"],
+  ["サイレント", "アンコモン", "X", "スキル", "不快感", "敵は筋力Xを失う。脱力Xを付与する。廃棄。"],
   ["サイレント", "アンコモン", "1", "アタック", "絞殺", "8ダメージを与える。このターン、カードをプレイするたび、敵はHPを2失う。"],
   ["サイレント", "アンコモン", "1", "アタック", "フィニッシャー", "このターンにプレイしたアタック1枚につき、6ダメージを与える。"],
-  ["サイレント", "アンコモン", "3", "スキル", "反射神経", "スライ。カードを2枚引く。"],
-  ["サイレント", "アンコモン", "0", "アタック", "研ぎ澄ました刃", "13ダメージを与える。手札にある他のカード1枚につき、ダメージが2減少する。"],
-  ["サイレント", "アンコモン", "1", "スキル", "蜃気楼", "すべての敵に付与されている毒に等しいブロックを得る。廃棄。"],
-  ["サイレント", "アンコモン", "2", "パワー", "スピードスター", "自分のターン中にカードを引くたび、すべての敵に2ダメージを与える。"],
+  ["サイレント", "アンコモン", "1", "アタック", "フレシェット", "手札にあるスキル1枚につき、5ダメージを与える。"],
   ["サイレント", "アンコモン", "1", "アタック", "メメント・モリ", "9ダメージを与える。このターン、捨てたカード1枚につき、追加で4ダメージを与える。"],
+  ["サイレント", "アンコモン", "1", "スキル", "影との融合", "このターン、獲得するブロック値が2倍になる。"],
+  ["サイレント", "アンコモン", "1", "スキル", "金切り声", "ターン終了時までずべての敵は筋力6を失う。廃棄。"],
+  ["サイレント", "アンコモン", "1", "スキル", "剣の舞", "ナイフを3枚手札に加える。廃棄。"],
+  ["サイレント", "アンコモン", "1", "スキル", "シャドーステップ", "手札をすべて捨てる。次のターン、アタックは2倍のダメージを与える。"],
   ["サイレント", "アンコモン", "1", "スキル", "職人技", "カードを2枚引く。このターン、それらは保留を得る。"],
-  ["サイレント", "アンコモン", "X", "アタック", "串刺し", "8ダメージをX回与える。"],
+  ["サイレント", "アンコモン", "1", "スキル", "蜃気楼", "すべての敵に付与されている毒に等しいブロックを得る。廃棄。"],
+  ["サイレント", "アンコモン", "1", "スキル", "バブル・バブル", "敵が毒に侵されている場合、毒9を付与する。"],
+  ["サイレント", "アンコモン", "1", "スキル", "腐食の波", "このターン、カードを1枚引くたび、すべての敵に毒2を付与する。"],
+  ["サイレント", "アンコモン", "1", "スキル", "ブラー", "5ブロックを得る。次のターン開始時にブロックを失わない。"],
+  ["サイレント", "アンコモン", "1", "パワー", "精度上昇", "ナイフが追加で4ダメージを与える。"],
+  ["サイレント", "アンコモン", "1", "パワー", "促進剤", "毒が追加で1回発動する。"],
+  ["サイレント", "アンコモン", "1", "パワー", "フットワーク", "敏捷2を得る。"],
+  ["サイレント", "アンコモン", "1", "パワー", "無限の刃", "ターン開始時、ナイフを1枚手札に加える。"],
+  ["サイレント", "アンコモン", "1", "パワー", "有毒ガス", "ターン開始時、すべての敵に毒2を付与する。"],
+  ["サイレント", "アンコモン", "2", "アタック", "反響する斬撃", "11ダメージを与える。この戦闘で捨てられたカード1枚につき、追加で3ダメージを与える。"],
+  ["サイレント", "アンコモン", "2", "アタック", "バウンドフラスコ", "ランダムな敵に毒3を3回付与する。"],
+  ["サイレント", "アンコモン", "2", "アタック", "挟撃", "12ダメージを与える。他のプレイヤー1人はカードを2枚引く。"],
+  ["サイレント", "アンコモン", "2", "アタック", "略奪", "14ダメージを与える。この戦闘中、すべてのプレイヤーがカードを引くたび、コストが1減少する。"],
+  ["サイレント", "アンコモン", "2", "スキル", "足払い", "10ブロックを得る。弱体2を付与する。"],
+  ["サイレント", "アンコモン", "2", "スキル", "隠密", "9ブロックを得る。手札のカードを1枚アップグレードする。"],
+  ["サイレント", "アンコモン", "2", "スキル", "毒の薄霧", "すべての敵に毒4を付与する。"],
+  ["サイレント", "アンコモン", "2", "パワー", "用意周到", "ターン終了時、カードを1枚まで保留できる。"],
+  ["サイレント", "アンコモン", "3", "アタック", "追跡", "すべての敵に13ダメージを与える。このターン、ナイフをプレイしていた場合、コストは0。"],
+  ["サイレント", "アンコモン", "3", "アタック", "急襲", "18ダメージを与える。次のターン、エナジー2を得る。"],
 
-  // --- レア (27枚) ---
+  ["サイレント", "レア", "0", "アタック", "グランドフィナーレ", "山札にカードが1枚もない場合のみプレイできる。すべての敵に50ダメージを与える。"],
+  ["サイレント", "レア", "0", "アタック", "殺害", "13ダメージを与える。廃棄。"],
   ["サイレント", "レア", "0", "スキル", "アドレナリン", "エナジー1を得る。カードを2枚引く。廃棄。"],
-  ["サイレント", "レア", "1", "パワー", "残像", "カードをプレイするたび、1ブロックを得る。"],
-  ["サイレント", "レア", "1", "スキル", "墨の刃", "毒塗りのナイフを2枚手札に加える。"],
-  ["サイレント", "レア", "3", "パワー", "棘纏い", "スライ。敏捷1を得る。トゲ4を得る。"],
-  ["サイレント", "レア", "1", "パワー", "商売道具", "ターン開始時、カードを1枚引き、カードを1枚捨てる。"],
-  ["サイレント", "レア", "0", "アタック", "暗殺", "天賦。10ダメージを与える。弱体1を付与する。廃棄。"],
-  ["サイレント", "レア", "3", "パワー", "大蛇化", "カードをプレイするたび、ランダムな敵に4ダメージを与える。"],
-  ["サイレント", "レア", "2", "パワー", "ナイフの雨", "ナイフはすべての敵を攻撃する。ナイフを4枚手札に加える。"],
-  ["サイレント", "レア", "X", "スキル", "不快感", "敵は筋力Xを失う。脱力Xを付与する。廃棄。"],
-  ["サイレント", "レア", "2", "パワー", "隠密", "スライ。他のプレイヤーが敵を攻撃するたび、1ブロックを得る。"],
+  ["サイレント", "レア", "1", "アタック", "ナイフの雨", "すべての敵に4ダメージを与える。ナイフを2枚手札に加える。"],
+  ["サイレント", "レア", "1", "アタック", "ブレイド・シンフォニー", "ナイフを1枚手札に加える。このターン、次にプレイするナイフをもう1回プレイする。"],
+  ["サイレント", "レア", "1", "スキル", "暗殺", "すべての敵に毒2を付与する。すべての敵の毒を2倍にする。廃棄。"],
+  ["サイレント", "レア", "1", "スキル", "奥の手", "手札をすべて捨てる。3枚以上のカードを捨てた場合、エナジー2を得てカードを3枚引く。"],
+  ["サイレント", "レア", "1", "スキル", "感染爆発", "敵に付与されている毒を、すべての敵にも付与する。廃棄。"],
+  ["サイレント", "レア", "1", "スキル", "完璧な段取り", "山札のカードを1枚手札に加える。このターン、それはコストを支払わずにプレイできる。廃棄。"],
+  ["サイレント", "レア", "1", "スキル", "策士", "このカードを捨てた時、次のターン、エナジー1を得る。"],
+  ["サイレント", "レア", "1", "スキル", "毒の仕込み", "エセリアル。次にプレイするアタックが毒5を付与する。"],
   ["サイレント", "レア", "1", "スキル", "バースト", "このターン、次にプレイするスキルをもう1回プレイする。"],
-  ["サイレント", "レア", "2", "パワー", "毒の仕込み", "アタックでブロックされずにダメージを与えるたび、毒1を付与する。"],
-  ["サイレント", "レア", "2", "スキル", "ナイフの罠", "廃棄札にあるすべてのナイフをプレイする。"],
-  ["サイレント", "レア", "1", "スキル", "影との融合", "このターン、獲得するブロック値が2倍になる。"],
-  ["サイレント", "レア", "1", "アタック", "狩猟", "10ダメージを与える。リーサル時、追加のカード報酬を獲得する。廃棄。"],
-  ["サイレント", "レア", "3", "スキル", "バレットタイム", "このターン、追加でカードを引くことができない。手札にあるすべてのカードを、コストを支払わずプレイできる。"],
-  ["サイレント", "レア", "2", "パワー", "追跡", "脱力を付与された敵は、アタックから受けるダメージが50%増加する。"],
-  ["サイレント", "レア", "2", "パワー", "用意周到", "ターン終了時、手札を捨てなくなる。"],
-  ["サイレント", "レア", "2", "スキル", "挟撃", "このターン、対象の敵は他の全プレイヤーから受けるアタックダメージが2倍になる。"],
-  ["サイレント", "レア", "1", "スキル", "鋼の嵐", "手札をすべて捨てる。捨てたカード1枚につき、ナイフを1枚手札に加える。"],
-  ["サイレント", "レア", "1", "スキル", "シャドウステップ", "手札をすべて捨てる。次のターン、アタックは2倍のダメージを与える。"],
-  ["サイレント", "レア", "3", "スキル", "感染爆発", "すべての敵に毒9を付与する。毒の効果を即座に発動する。"],
-  ["サイレント", "レア", "1", "スキル", "腐食の波", "このターン、カードを1枚引きたび、すべての敵に毒2を付与する。"],
-  ["サイレント", "レア", "2", "パワー", "完璧な段取り", "スキルをプレイした時、それにスライを付与する。"],
-  ["サイレント", "レア", "3", "アタック", "殺害", "1ダメージを与える。この戦闘中に引いたカード1枚につき、追加で1ダメージを与える。"],
-  ["サイレント", "レア", "3", "スキル", "悪夢", "カードを1枚選ぶ。次のターン、そのカードのコピーを3枚手札に加える。廃棄。"],
-  ["サイレント", "レア", "0", "アタック", "グランドフィナーレ", "山札にカードが1枚もない場合のみプレイできる。すべての敵に60ダメージを与える。"],
+  ["サイレント", "レア", "1", "スキル", "反射神経", "このカードを捨てた時、カードを2枚引く。"],
+  ["サイレント", "レア", "1", "スキル", "不可侵", "ターン終了時まで、無形1を得る。廃棄。"],
+  ["サイレント", "レア", "1", "パワー", "商売道具", "ターン開始時、カードを1枚引き、カードを1枚捨てる。"],
+  ["サイレント", "レア", "1", "パワー", "スピードスター", "自分のターン中、カードを引くたび、すべての敵に2ダメージを与える。"],
+  ["サイレント", "レア", "1", "パワー", "残像", "カードをプレイするたび、1ブロックを得る。"],
+  ["サイレント", "レア", "1", "パワー", "ファントムブレード", "ナイフが保留を得る。ナイフをプレイするたび、追加で9ダメージを与える。"],
+  ["サイレント", "レア", "2", "スキル", "悪夢", "手札のカードを1枚選ぶ。次のターン開始時、そのカードのコピーを3枚手札に加える。廃棄。"],
+  ["サイレント", "レア", "2", "スキル", "鋼の嵐", "手札をすべて捨てる。捨てた枚数に等しいナイフを手札に加える。"],
+  ["サイレント", "レア", "2", "パワー", "大蛇化", "ターン開始時、追加でカードを2枚引く。1ターンにプレイできるカードが4枚までになる。"],
+  ["サイレント", "レア", "2", "パワー", "ナイフの罠", "カードを廃棄または捨てるたび、ランダムな敵に4ダメージを与える。"],
+  ["サイレント", "レア", "3", "アタック", "ピンポイント", "17ダメージを与える。このターンにプレイしたスキル1枚につき、コストが1減少する。"],
+  ["サイレント", "レア", "3", "スキル", "バレットタイム", "このターン、追加でカードを引くことができない。手札のすべてのカードのコストは0。"],
+  ["サイレント", "レア", "3", "パワー", "死霊化", "無形2を得る。ターン開始時、敏捷1を失う。"],
+  ["サイレント", "レア", "3", "パワー", "蛇の噛みつき", "スキルをプレイするたび、ランダムな敵に毒3を付与する。"],
+  ["サイレント", "レア", "3", "パワー", "墨の刃", "カードを10枚プレイするたび、カードを1枚引く。"],
+  ["サイレント", "レア", "4", "スキル", "狩猟", "15ダメージを与える。リーサル時、戦闘終了後に追加の報酬を得る。廃棄。"],
+  ["サイレント", "レア", "4", "パワー", "棘纏い", "ターン開始時、トゲ3を得る。"],
 
-  // --- エンシェント (2枚) ---
-  ["サイレント", "エンシェント", "0", "アタック", "抑圧", "天賦。11ダメージを与える。脱力3を付与する。"],
-  ["サイレント", "エンシェント", "3", "パワー", "死霊化", "霊体2を得る。ターン開始時、敏捷1を失う。"],
-
-  // ================= 3. リージェント (全91枚) =================
-  // --- ベーシック (4枚) ---
-  ["リージェント", "ベーシック", "1", "アタック", "ストライク", "6ダメージを与える。"],
-  ["リージェント", "ベーシック", "1", "スキル", "畏敬", "スター2を得る。"],
-  ["リージェント", "ベーシック", "0", "アタック", "落星", "8ダメージを与える。脱力1を付与する。弱体1を付与する。"],
-  ["リージェント", "ベーシック", "1", "スキル", "防御", "5ブロックを得る。"],
-
-  // --- コモン (20枚) ---
-  ["リージェント", "コモン", "1", "スキル", "光の集約", "8ブロックを得る。スター1を得る。"],
-  ["リージェント", "コモン", "2", "スキル", "煌めく激流", "11ブロックを得る。次のターン、5ブロックを得る。"],
-  ["リージェント", "コモン", "0", "スキル", "身の程を知れ", "脱力1を付与する。弱体1を付与する。廃棄。"],
-  ["リージェント", "コモン", "1", "スキル", "失せよ！", "手札のカードを1枚選び、ミニオンストライクに変化させる。"],
+  // ================= 3. リージェント (91枚) =================
+  ["リージェント", "コモン", "0", "アタック", "輝きの奔流", "このターンに得たスター1つにつき、すべての敵に3ダメージを与える。"],
   ["リージェント", "コモン", "0", "アタック", "衝突軌道", "10ダメージを与える。デブリを1枚手札に加える。"],
-  ["リージェント", "コモン", "1", "スキル", "隠し財産", "スター1を得る。次のターン、スター3を得る。"],
-  ["リージェント", "コモン", "1", "スキル", "剣の研磨", "鍛造8。次のターン、スター1を得る。"],
-  ["リージェント", "コモン", "1", "スキル", "輝き", "スター1を得る。カードを1枚引く。次のターン、カードを1枚引く。"],
   ["リージェント", "コモン", "0", "アタック", "星霊の波動", "すべての敵に6ダメージを2回与える。"],
-  ["リージェント", "コモン", "1", "スキル", "宇宙的無関心", "6ブロックを得る。捨て札のカードを1枚山札の一番上に置く。"],
-  ["リージェント", "コモン", "1", "アタック", "重圧", "すべての敵に8ダメージを与える。ターン終了時まですべての敵は筋力1を失う。"],
-  ["リージェント", "コモン", "1", "スキル", "小盾の展開", "8ブロックを得る。活力2を得る。"],
+  ["リージェント", "コモン", "0", "アタック", "落星", "8ダメージを与える。脱力1を付与する。弱体1を付与する。"],
   ["リージェント", "コモン", "0", "スキル", "星の外套", "7ブロックを得る。"],
+  ["リージェント", "コモン", "0", "スキル", "星の巡り", "スター2を得る。"],
+  ["リージェント", "コモン", "0", "スキル", "身の程を知れ", "脱力1を付与する。弱体1を付与する。廃棄。"],
+  ["リージェント", "コモン", "1", "アタック", "シャイニングストライク", "8ダメージを与える。スター2を得る。このカードを山札の一番上に置く。"],
+  ["リージェント", "コモン", "1", "アタック", "重圧", "すべての敵に8ダメージを与える。ターン終了時まですべての敵は筋力1を失う。"],
+  ["リージェント", "コモン", "1", "アタック", "ソーラーストライク", "9ダメージを与える。スター1を得る。"],
+  ["リージェント", "コモン", "1", "アタック", "ストライク", "6ダメージを与える。"],
   ["リージェント", "コモン", "1", "アタック", "導きの星", "12ダメージを与える。次のターン、カードを2枚引く。"],
   ["リージェント", "コモン", "1", "アタック", "刃の戦錬", "7ダメージを与える。鍛造7。"],
-  ["リージェント", "コモン", "1", "アタック", "ソーラーストライク", "9ダメージを与える。スター1を得る。"],
   ["リージェント", "コモン", "1", "アタック", "フォトンカット", "10ダメージを与える。カードを1枚引く。手札からカードを1枚選び、山札の一番上に置く。"],
+  ["リージェント", "コモン", "1", "スキル", "宇宙的無関心", "6ブロックを得る。捨て札のカードを1枚山札の一番上に置く。"],
+  ["リージェント", "コモン", "1", "スキル", "隠し財産", "スター1を得る。次のターン、スター3を得る。"],
+  ["リージェント", "コモン", "1", "スキル", "輝き", "スター1を得る。カードを1枚引く。次のターン、カードを1枚引く。"],
+  ["リージェント", "コモン", "1", "スキル", "小盾の展開", "8ブロックを得る。活力2を得る。"],
+  ["リージェント", "コモン", "1", "スキル", "光の集約", "8ブロックを得る。スター1を得る。"],
+  ["リージェント", "コモン", "1", "スキル", "防御", "5ブロックを得る。"],
+  ["リージェント", "コモン", "1", "スキル", "畏敬", "スター2を得る。"],
   ["リージェント", "コモン", "2", "アタック", "天の力", "6ダメージを3回与える。"],
-  ["リージェント", "コモン", "1", "スキル", "戦利品", "鍛造6。カードを2枚引く。"],
-  ["リージェント", "コモン", "1", "アタック", "三日月の槍", "8ダメージを与える。スターをコストに持つすべてのカード1枚につき、追加で2ダメージを与える。"],
+  ["リージェント", "コモン", "2", "スキル", "煌めく激流", "11ブロックを得る。次のターン、5ブロックを得る。"],
 
-  // --- アンコモン (38枚) ---
-  ["リージェント", "アンコモン", "2", "スキル", "城壁", "12ブロックを得る。鍛造10。"],
-  ["リージェント", "アンコモン", "1", "スキル", "反射", "15ブロックを得る。このターン、ブロックしたアタックによるダメージを、攻撃してきた敵に跳ね返す。"],
-  ["リージェント", "アンコモン", "1", "スキル", "突撃せよ！", "山札のカード2枚を選び、ミニオンの特攻に変化させる。"],
-  ["リージェント", "アンコモン", "1", "スキル", "権威の体現", "7ブロックを得る。ランダムな無色カードを1枚手札に加える。"],
-  ["リージェント", "アンコモン", "2", "パワー", "スペクトラムシフト", "ターン開始時、ランダムな無色カードを1枚手札に加える。"],
   ["リージェント", "アンコモン", "0", "アタック", "ガンマブラスト", "13ダメージを与える。脱力2を付与する。弱体2を付与する。"],
-  ["リージェント", "アンコモン", "1", "アタック", "シャイニングストライク", "8ダメージを与える。スター2を得る。このカードを山札の一番上に置く。"],
-  ["リージェント", "アンコモン", "2", "パワー", "オービット", "エナジー4を消費するたび、スター1を得る。"],
-  ["リージェント", "アンコモン", "1", "スキル", "集約", "次のターン、エナジー1とスター1を得る。このターン、手札をすべて保留する。"],
-  ["リージェント", "アンコモン", "1", "パワー", "創造の柱", "カードを1枚作成するたび、2ブロックを得る。"],
+  ["リージェント", "アンコモン", "0", "アタック", "月光波", "このターンにプレイしたスキル1枚につき、4ダメージを与える。"],
+  ["リージェント", "アンコモン", "0", "アタック", "星屑", "ランダムな敵に5ダメージをX回与える。"],
+  ["リージェント", "アンコモン", "0", "スキル", "寛大なる施し", "他のプレイヤー1人は、ランダムな無色カードを1枚手札に加える。"],
+  ["リージェント", "アンコモン", "0", "スキル", "クエーサー", "ランダムな無色カード3枚の中から1枚選び、手札に加える。"],
+  ["リージェント", "アンコモン", "0", "スキル", "星座", "他のプレイヤー1人はカードを1枚引き、スター1と9ブロックを得る。"],
+  ["リージェント", "アンコモン", "0", "スキル", "モノローグ", "このターン、カードをプレイするたび、ターン終了時まで筋力1を得る。"],
+  ["リージェント", "アンコモン", "0", "スキル", "ロイヤルギャンブル", "9スターを得る。廃棄。"],
+  ["リージェント", "アンコモン", "0", "スキル", "粒子障壁", "9ブロックを得る。このカードを手札に戻す。"],
+  ["リージェント", "アンコモン", "1", "アタック", "王様パンチ", "8ダメージを与える。このカードを引くたび、戦闘終了までダメージが4増加する。"],
+  ["リージェント", "アンコモン", "1", "アタック", "撃滅", "35ダメージを与える。"],
+  ["リージェント", "アンコモン", "1", "アタック", "叩き直してやる", "5ダメージを与える。鍛造5。このターンに対象の敵へ攻撃していた回数（これを除く）1回につき、追加で鍛造5。"],
+  ["リージェント", "アンコモン", "1", "アタック", "超大質量", "5ダメージを与える。この戦闘で作成したカード1枚につき、追加で3ダメージを与える。"],
+  ["リージェント", "アンコモン", "1", "アタック", "三日月の槍", "8ダメージを与える。スターをコストに持つすべてのカード1枚につき、追加で2ダメージを与える。"],
+  ["リージェント", "アンコモン", "1", "スキル", "思いがけぬ贈り物", "ランダムな無色カードを3枚手札に加える。廃棄。"],
+  ["リージェント", "アンコモン", "1", "スキル", "確定事項", "次のターン、山札からカードを2枚手札に加える。"],
+  ["リージェント", "アンコモン", "1", "スキル", "鍛冶師", "鍛造30。"],
+  ["リージェント", "アンコモン", "1", "スキル", "教示", "他のプレイヤー1人は、自分の山札からカードを1枚選び、自身の手札に加える。"],
+  ["リージェント", "アンコモン", "1", "スキル", "顕現", "あらゆる場所からソヴリン・ブレードを手札に加える。鍛造8。"],
+  ["リージェント", "アンコモン", "1", "スキル", "権威の体現", "7ブロックを得る。ランダムな無色カードを1枚手札に加える。"],
+  ["リージェント", "アンコモン", "1", "スキル", "策謀", "次のターン、すべてのプレイヤーはカードを2枚引く。"],
+  ["リージェント", "アンコモン", "1", "スキル", "集約", "次のターン、スター1とエナジー1を得る。このターン、手札をすべて保留する。"],
+  ["リージェント", "アンコモン", "1", "スキル", "征服者", "鍛造3。このターン、ソヴリン・ブレードは対象の敵に2倍のダメージを与える。"],
+  ["リージェント", "アンコモン", "1", "スキル", "戦利品", "鍛造6。カードを2枚引く。"],
+  ["リージェント", "アンコモン", "1", "スキル", "剣の研磨", "鍛造8。次のターン、スター1を得る。"],
+  ["リージェント", "アンコモン", "1", "スキル", "テラフォーミング", "活力7を得る。"],
+  ["リージェント", "アンコモン", "1", "スキル", "突撃せよ！", "山札のカード2枚を選び、ミニオンの特攻に変化させる。"],
+  ["リージェント", "アンコモン", "1", "スキル", "反射", "15ブロックを得る。このターン、ブロックしたアタックによるダメージを、攻撃してきた敵に跳ね返す。"],
+  ["リージェント", "アンコモン", "1", "スキル", "微光", "カードを3枚引く。手札からカードを1枚選び、山札の一番上に置く。"],
+  ["リージェント", "アンコモン", "1", "パワー", "追尾の刃", "鍛造7。ソヴリン・ブレードがすべての敵にダメージを与えるようになる。"],
+  ["リージェント", "アンコモン", "1", "パワー", "パリィ", "ソヴリン・ブレードが10ブロックを得るようになる。"],
   ["リージェント", "アンコモン", "1", "パワー", "ブラックホール", "スターを使用するか得るたび、すべての敵に3ダメージを与える。"],
   ["リージェント", "アンコモン", "1", "パワー", "星の子", "スターを消費するたび、消費したスター1つにつき2ブロックを得る。"],
-  ["リージェント", "アンコモン", "0", "スキル", "粒子障壁", "9ブロックを得る。このカードを手札に戻す。"],
-  ["リージェント", "アンコモン", "4", "アタック", "王様キック", "27ダメージを与える。このカードを引くたび、コストが1減少する。"],
-  ["リージェント", "アンコモン", "1", "スキル", "策謀", "次のターン、すべてのプレイヤーはカードを2枚引く。"],
-  ["リージェント", "アンコモン", "1", "アタック", "超大質量", "5ダメージを与える。この戦闘で作成したカード1枚につき、追加で3ダメージを与える。"],
-  ["リージェント", "アンコモン", "1", "アタック", "王様パンチ", "8ダメージを与える。このカードを引くたび、戦闘終了までダメージが4増加する。"],
-  ["リージェント", "アンコモン", "1", "スキル", "顕現", "あらゆる場所からソヴリン・ブレードを手札に加える。鍛造8。"],
-  ["リージェント", "アンコモン", "0", "スキル", "寛大なる施し", "他のプレイヤー1人は、ランダムな無色カードを1枚手札に加える。"],
   ["リージェント", "アンコモン", "1", "パワー", "溶鉱炉", "ターン開始時、鍛造5。"],
-  ["リージェント", "アンコモン", "0", "スキル", "星座", "他のプレイヤー1人はカードを1枚引き、エナジー1と9ブロックを得る。"],
-  ["リージェント", "アンコモン", "0", "スキル", "ロイヤルギャンブル", "スター9を得る。廃棄。"],
-  ["リージェント", "アンコモン", "0", "スキル", "クエーサー", "ランダムな無色カード3枚の中から1枚選び、手札に加える。"],
-  ["リージェント", "アンコモン", "1", "パワー", "パリィ", "ソヴリン・ブレードが10ブロックを得るようになる。"],
-  ["リージェント", "アンコモン", "1", "スキル", "征服者", "鍛造3。このターン、ソヴリン・ブレードは対象の敵に2倍のダメージを与える。"],
-  ["リージェント", "アンコモン", "2", "アタック", "覇権", "15ダメージを与える。次のターン、エナジー2を得る。"],
-  ["リージェント", "アンコモン", "0", "アタック", "輝きの奔流", "このターンに得たスター1つにつき、すべての敵に3ダメージを与える。"],
-  ["リージェント", "アンコモン", "0", "アタック", "星屑", "ランダムな敵に5ダメージをX回与える。"],
-  ["リージェント", "アンコモン", "3", "アタック", "ノックアウト", "30ダメージを与える。このカードでとどめを刺した時、スター5を得る。"],
-  ["リージェント", "アンコモン", "1", "アタック", "撃滅", "35ダメージを与える。"],
-  ["リージェント", "アンコモン", "0", "スキル", "星の巡り", "エナジー2を得る。"],
-  ["リージェント", "アンコモン", "1", "スキル", "共鳴", "筋力1を得る。すべての敵は筋力1を失う。"],
-  ["リージェント", "アンコモン", "1", "スキル", "テラフォーミング", "活力7を得る。"],
-  ["リージェント", "アンコモン", "1", "パワー", "ペイル・ブルー・ドット", "1ターンの間にカードを5枚以上プレイした場合、次のターン開始時、カードを1枚引く。"],
-  ["リージェント", "アンコモン", "1", "スキル", "微光", "カードを3枚引く。手札からカードを1枚選び、山札の一番上に置く。"],
-  ["リージェント", "アンコモン", "0", "アタック", "月光波", "このターンにプレイしたスキル1枚につき、4ダメージを与える。"],
-  ["リージェント", "アンコモン", "0", "スキル", "モノローグ", "このターン、カードをプレイするたび、ターン終了時まで筋力1を得る。"],
-  ["リージェント", "アンコモン", "2", "スキル", "予言", "カードを6枚引く。"],
+  ["リージェント", "アンコモン", "2", "アタック", "覇権", "15ダメージを与える。次のターン、スター2を得る。"],
+  ["リージェント", "アンコモン", "2", "スキル", "城壁", "12ブロックを得る。鍛造10。"],
+  ["リージェント", "アンコモン", "2", "パワー", "オービット", "エナジー4を消費するたび、スター1を得る。"],
+  ["リージェント", "アンコモン", "2", "パワー", "君主の睨み", "敵を攻撃するたび、その敵はターン終了時まで筋力1を失う。"],
+  ["リージェント", "アンコモン", "2", "パワー", "スペクトラムシフト", "ターン開始時、ランダムな無色カードを1枚手札に加える。"],
 
-  // --- レア (27枚) ---
-  ["リージェント", "レア", "0", "スキル", "ビッグバン", "カードを1枚引く。エナジー1を得る。スター1を得る。鍛造5。廃棄。"],
-  ["リージェント", "レア", "3", "パワー", "虚無化", "エセリアル。ターンを終了する。毎ターン、最初の2枚のカードを、コストを支払わずにプレイできる。"],
-  ["リージェント", "レア", "3", "アタック", "爆撃", "18ダメージを与える。ターン開始時、これが廃棄札にある場合、それをプレイする。廃棄。"],
-  ["リージェント", "レア", "1", "パワー", "専制", "ターン開始時、カードを1枚引き、手札のカードを1枚廃棄する。"],
-  ["リージェント", "レア", "1", "パワー", "武器庫", "カードを作成するたび、筋力1を得る。"],
   ["リージェント", "レア", "0", "アタック", "実行せよ", "6ダメージを与える。1ターンの間に、スキルを3枚プレイするたび、これを手札に戻す。"],
-  ["リージェント", "レア", "2", "スキル", "盾となれ！！", "手札からカードを任意の枚数選び、ミニオンの盾に変化させる。廃棄。"],
   ["リージェント", "レア", "0", "アタック", "彗星", "33ダメージを与える。脱力3を付与する。弱体3を付与する。"],
-  ["リージェント", "レア", "1", "アタック", "不時着", "すべての敵に21ダメージを与える。手札をデブリで満たす。"],
-  ["リージェント", "レア", "1", "スキル", "我に死角なし", "10ブロックを得る。ターン終了時、これが山札の一番上にある場合、自動的にプレイする。"],
   ["リージェント", "レア", "0", "スキル", "悩ましい選択", "カードを3枚引く。手札にあるスキルを1枚選び、それを3回プレイする。廃棄。"],
-  ["リージェント", "レア", "1", "スキル", "思いがけぬ贈り物", "ランダムな無色カードを3枚手札に加える。廃棄。"],
+  ["リージェント", "レア", "0", "スキル", "ビッグバン", "カードを1枚引く。スター1を得る。エナジー1を得る。鍛造5。廃棄。"],
   ["リージェント", "レア", "X", "アタック", "ヘヴンリードリル", "8ダメージをX回与える。Xが4以上なら、Xを2倍にする。"],
+  ["リージェント", "レア", "1", "アタック", "不時着", "すべての敵に21ダメージを与える。手札をデブリで満たす。"],
   ["リージェント", "レア", "1", "アタック", "星の終わり", "エセリアル。すべての敵に9ダメージを与える。ターン終了時まですべての敵は筋力9を失う。"],
-  ["リージェント", "レア", "2", "パワー", "ジェネシス", "ターン開始時、スター2を得る。"],
-  ["リージェント", "レア", "1", "スキル", "教示", "他のプレイヤー1人は、自分の山札からカードを1枚選び、自身の手札に加える。"],
-  ["リージェント", "レア", "1", "パワー", "追尾の刃", "鍛造7。ソヴリン・ブレードがすべての敵にダメージを与えるようになる。"],
-  ["リージェント", "レア", "2", "パワー", "剣聖", "ソヴリン・ブレードがReplay1を得る。"],
-  ["リージェント", "レア", "1", "スキル", "鍛冶師", "鍛造30。"],
-  ["リージェント", "レア", "2", "アタック", "家宝のハンマー", "20ダメージを与える。手札にある無色カードを1枚選び、そのコピーを1枚手札に加える。"],
-  ["リージェント", "レア", "2", "パワー", "ハンマータイム", "鍛造を行うたび、味方全員も鍛造を行う。"],
-  ["リージェント", "レア", "2", "アタック", "セブンスターズ", "すべての敵に7ダメージを7回与える。"],
-  ["リージェント", "レア", "1", "アタック", "叩き直してやる", "5ダメージを与える。鍛造5。このターンに対象の敵へ攻撃していた回数（これを除く）1回につき、追加で鍛造5。"],
-  ["リージェント", "レア", "1", "パワー", "ロイヤリティ", "戦闘終了時、30ゴールドを獲得する。"],
+  ["リージェント", "レア", "1", "スキル", "失せよ！", "手札のカードを1枚選び、ミニオンストライクに変化させる。"],
+  ["リージェント", "レア", "1", "スキル", "我に死角なし", "10ブロックを得る。ターン終了時、これが山札の一番上にある場合、自動的にプレイする。"],
+  ["リージェント", "レア", "1", "パワー", "専制", "ターン開始時、カードを1枚引き、手札のカードを1枚廃棄する。"],
+  ["リージェント", "レア", "1", "パワー", "創造の柱", "カードを1枚作成するたび、2ブロックを得る。"],
   ["リージェント", "レア", "1", "パワー", "ニュートロン・イージス", "プレート8を得る。"],
-  ["リージェント", "レア", "1", "スキル", "確定事項", "次のターン、山札からカードを2枚手札に加える。"],
-  ["リージェント", "レア", "2", "パワー", "君主の睨み", "敵を攻撃するたび、その敵はターン終了時まで筋力1を失う。"],
+  ["リージェント", "レア", "1", "パワー", "ペイル・ブルー・ドット", "1ターンの間にカードを5枚以上プレイした場合、次のターン開始時、カードを1枚引く。"],
+  ["リージェント", "レア", "1", "パワー", "武器庫", "カードを作成するたび、筋力1を得る。"],
+  ["リージェント", "レア", "1", "パワー", "封印されし玉座", "カードをプレイするたび、スター1を得る。"],
+  ["リージェント", "レア", "1", "パワー", "ロイヤリティ", "戦闘終了時、30ゴールドを獲得する。"],
+  ["リージェント", "レア", "2", "アタック", "家宝のハンマー", "20ダメージを与える。手札にある無色カードを1枚選び、そのコピーを1枚手札に加える。"],
+  ["リージェント", "レア", "2", "アタック", "セブンスターズ", "すべての敵に7ダメージを7回与える。"],
+  ["リージェント", "レア", "2", "スキル", "盾となれ！！", "手札からカードを任意の枚数選び、ミニオンの盾に変化させる。廃棄。"],
+  ["リージェント", "レア", "2", "スキル", "予言", "カードを6枚引く。"],
+  ["リージェント", "レア", "2", "パワー", "剣聖", "ソヴリン・ブレードがReplay1を得る。"],
+  ["リージェント", "レア", "2", "パワー", "ジェネシス", "ターン開始時、スター2を得る。"],
+  ["リージェント", "レア", "2", "パワー", "ハンマータイム", "鍛造を行うたび、味方全員も鍛造を行う。"],
+  ["リージェント", "レア", "3", "アタック", "ノックアウト", "30ダメージを与える。このカードでとどめを刺した時、スター5を得る。"],
+  ["リージェント", "レア", "3", "アタック", "爆撃", "18ダメージを与える。ターン開始時、これが廃棄札にある場合、それをプレイする。廃棄。"],
+  ["リージェント", "レア", "3", "パワー", "虚無化", "エセリアル。ターンを終了する。毎ターン、最初の2枚のカードを、コストを支払わずにプレイできる。"],
+  ["リージェント", "レア", "4", "アタック", "王様キック", "27ダメージを与える。このカードを引くたび、コストが1減少する。"],
 
-  // --- エンシェント (2枚) ---
-  ["リージェント", "エンシェント", "1", "パワー", "封印されし玉座", "カードをプレイするたび、スター1を得る。"],
-  ["リージェント", "エンシェント", "0", "アタック", "流星群", "すべての敵に14ダメージを与える。すべての敵に脱力2と弱体2を付与する。"],
-
-  // ================= 4. ネクロバインダー (全91枚) =================
-  // --- ベーシック (4枚) ---
-  ["ネクロバインダー", "ベーシック", "1", "アタック", "ストライク", "6ダメージを与える。"],
-  ["ネクロバインダー", "ベーシック", "1", "スキル", "ボディガード", "召喚5。"],
-  ["ネクロバインダー", "ベーシック", "1", "アタック", "解き放つ", "オスティが6ダメージを与える。オスティの現在HPに等しい追加ダメージを与える。"],
-  ["ネクロバインダー", "ベーシック", "1", "スキル", "防御", "5ブロックを得る。"],
-
-  // --- コモン (20枚) ---
-  ["ネクロバインダー", "コモン", "1", "スキル", "反抗", "エセリアル。6ブロックを得る。脱力1を付与する。"],
-  ["ネクロバインダー", "コモン", "1", "スキル", "墓守", "8ブロックを得る。ソウルを1枚山札に加える。"],
-  ["ネクロバインダー", "コモン", "1", "スキル", "負の波動", "5ブロックを得る。すべての敵に破滅7を付与する。"],
-  ["ネクロバインダー", "コモン", "2", "スキル", "ヘイト稼ぎ", "召喚4。7ブロックを得る。"],
-  ["ネクロバインダー", "コモン", "2", "アタック", "ぺしゃんこ", "オスティが12ダメージを与える。このターン、オスティがすでに攻撃している場合、このカードのコストは0。"],
-  ["ネクロバインダー", "コモン", "1", "スキル", "祈祷", "次のターン、召喚2を行い、エナジー2を得る。"],
-  ["ネクロバインダー", "コモン", "1", "アタック", "パチン", "オスティが7ダメージを与える。手札のカード1枚が保留を得る。"],
-  ["ネクロバインダー", "コモン", "0", "アタック", "つつつき", "オスティが6ダメージを与える。"],
-  ["ネクロバインダー", "コモン", "3", "アタック", "刈り取り", "保留。27ダメージを与える。"],
-  ["ネクロバインダー", "コモン", "1", "スキル", "来世", "召喚6。廃棄。"],
-  ["ネクロバインダー", "コモン", "1", "アタック", "冒涜", "エセリアル。13ダメージを与える。"],
-  ["ネクロバインダー", "コモン", "1", "アタック", "畏怖", "エセリアル。7ダメージを与える。弱体1を付与する。"],
-  ["ネクロバインダー", "コモン", "1", "スキル", "天罰", "破滅13を付与する。カードを1枚引く。"],
-  ["ネクロバインダー", "コモン", "1", "アタック", "種まき", "保留。すべての敵に8ダメージを与える。"],
-  ["ネクロバインダー", "コモン", "1", "アタック", "力の吸収", "10ダメージを与える。捨て札にあるランダムなカードを2枚アップグレードする。"],
-  ["ネクロバインダー", "コモン", "1", "アタック", "枯毒のストライク", "8ダメージを与える。与えたダメージに等しい破滅を付与する。"],
+  // ================= 4. ネクロバインダー (91枚) =================
+  ["ネクロバインダー", "コモン", "0", "アタック", "つっつき", "オスティが6ダメージを与える。"],
+  ["ネクロバインダー", "コモン", "0", "アタック", "とってこい", "オスティが3ダメージを与える。このターンにこれをプレイしたのが初めての場合、カードを1枚引く。"],
   ["ネクロバインダー", "コモン", "0", "スキル", "ウィスプ", "エナジー1を得る。廃棄。"],
+  ["ネクロバインダー", "コモン", "0", "スキル", "不死", "7ブロックを得る。このカードのコピーを1枚捨て札に加える。"],
+  ["ネクロバインダー", "コモン", "1", "アタック", "畏怖", "エセリアル。7ダメージを与える。弱体1を付与する。"],
+  ["ネクロバインダー", "コモン", "1", "アタック", "枯毒のストライク", "8ダメージを与える。与えたダメージに等しい破滅を付与する。"],
+  ["ネクロバインダー", "コモン", "1", "アタック", "ストライク", "6ダメージを与える。"],
   ["ネクロバインダー", "コモン", "1", "アタック", "魂剥ぎ", "10ダメージを与える。ソウルを1枚山札に加える。"],
-  ["ネクロバインダー", "コモン", "1", "アタック", "墓場の爆発", "4ダメージを与える。捨て札からカードを1枚手札に加える。廃棄。"],
   ["ネクロバインダー", "コモン", "1", "アタック", "彫刻のストライク", "9ダメージを与える。手札のカード1枚がエセリアルを得る。"],
+  ["ネクロバインダー", "コモン", "1", "アタック", "パチン", "オスティが7ダメージを与える。手札のカード1枚が保留を得る。"],
+  ["ネクロバインダー", "コモン", "1", "アタック", "冒流", "エセリアル。13ダメージを与える。"],
+  ["ネクロバインダー", "コモン", "1", "アタック", "墓場の爆発", "4ダメージを与える。捨て札からカードを1枚手札に加える。廃棄。"],
+  ["ネクロバインダー", "コモン", "1", "スキル", "祈祷", "次のターン、召喚2を行い、エナジー2を得る。"],
+  ["ネクロバインダー", "コモン", "1", "スキル", "死への扉", "6ブロックを得る。このターンに破滅を付与していた場合、追加で2回ブロックを得る。"],
+  ["ネクロバインダー", "コモン", "1", "スキル", "天罰", "破滅13を付与する。カードを1枚引く。"],
+  ["ネクロバインダー", "コモン", "1", "スキル", "反抗", "エセリアル。6ブロックを得る。脱力1を付与する。"],
+  ["ネクロバインダー", "コモン", "1", "スキル", "負の波動", "5ブロックを得る。すべての敵に破滅7を付与する。"],
+  ["ネクロバインダー", "コモン", "1", "スキル", "防御", "5ブロックを得る。"],
+  ["ネクロバインダー", "コモン", "1", "スキル", "ボディガード", "召喚5。"],
+  ["ネクロバインダー", "コモン", "1", "スキル", "墓守", "8ブロックを得る。ソウルを1枚山札に加える。"],
+  ["ネクロバインダー", "コモン", "1", "スキル", "来世", "召喚6。廃棄。"],
+  ["ネクロバインダー", "コモン", "2", "スキル", "ディレイ", "11ブロックを得る。次のターン、エナジー1を得る。"],
+  ["ネクロバインダー", "コモン", "3", "スキル", "憂鬱", "13ブロックを得る。誰かが死亡するたび、このカードのコストが1減少する。"],
 
-  // --- アンコモン (38枚) ---
-  ["ネクロバインダー", "アンコモン", "2", "スキル", "ディレイ", "11ブロックを得る。次のターン、エナジー1を得る。"],
-  ["ネクロバインダー", "アンコモン", "2", "スキル", "デスブリンガー", "すべての敵に破滅21と脱力1を付与する。"],
-  ["ネクロバインダー", "アンコモン", "1", "スキル", "虚脱の魔手", "エセリアル。ターン終了時まで敵は筋力8を失う。"],
-  ["ネクロバインダー", "アンコモン", "1", "パワー", "殺意", "エセリアル。毎ターン、最初のアタックは追加で50%のダメージを与える。"],
-  ["ネクロバインダー", "アンコモン", "1", "スキル", "化膿", "脱力2を付与する。弱体2を付与する。廃棄。"],
-  ["ネクロバインダー", "アンコモン", "1", "パワー", "フレンドシップ", "筋力2を失う。ターン開始時、エナジー1を得る。"],
-  ["ネクロバインダー", "アンコモン", "2", "パワー", "呪肉の奇術", "敵にデバフを付与するたび、その敵は9ダメージを受ける。"],
-  ["ネクロバインダー", "アンコモン", "0", "アタック", "とってこい", "オスティが3ダメージを与える。このターンにこれをプレイしたのが初めての場合、カードを1枚引く。"],
-  ["ネクロバインダー", "アンコモン", "1", "スキル", "借り物の時間", "エナジー4を得る。このターン、カードのコストはエナジー1増加する。"],
-  ["ネクロバインダー", "アンコモン", "1", "アタック", "骨の破片", "オスティが生存中の場合、すべての敵に9ダメージを与え、9ブロックを得る。オスティは死亡する。"],
-  ["ネクロバインダー", "アンコモン", "2", "アタック", "ハイタッチ", "オスティがすべての敵に11ダメージを与え、弱体2を付与する。"],
-  ["ネクロバインダー", "アンコモン", "1", "パワー", "カウントダウン", "ターン開始時、ランダムな敵に破滅6を付与する。"],
-  ["ネクロバインダー", "アンコモン", "2", "スキル", "骨の軍団", "すべてのプレイヤーは、召喚6。"],
-  ["ネクロバインダー", "アンコモン", "1", "スキル", "死への扉", "6ブロックを得る。このターンに破滅を付与していた場合、追加で2回ブロックを得る。"],
-  ["ネクロバインダー", "アンコモン", "1", "スキル", "逃げ場なし", "破滅10を付与する。敵にすでに付与されている破滅10につき、追加で破滅5を付与する。"],
+  ["ネクロバインダー", "アンコモン", "0", "アタック", "まさに右腕", "オスティが4ダメージを与える。コストが2以上のカードをプレイするたび、これを捨て札から手札に戻す。"],
+  ["ネクロバインダー", "アンコモン", "0", "スキル", "運命共同体", "筋力2を失う。敵は筋力2を失う。廃棄。"],
+  ["ネクロバインダー", "アンコモン", "0", "スキル", "オブリビオン", "このターン、カードをプレイするたび、対象の敵に破滅3を付与する。"],
   ["ネクロバインダー", "アンコモン", "X", "スキル", "葬送歌", "召喚3をX回行う。ソウルをX枚山札に加える。廃棄。"],
-  ["ネクロバインダー", "アンコモン", "1", "アタック", "衰弱", "10ダメージを与える。次の2ターンの間、この敵に対する弱体と脱力の効果が2倍になる。"],
-  ["ネクロバインダー", "アンコモン", "1", "パワー", "死の舞踏", "コストがエナジー2以上のカードをプレイするたび、4ブロックを得る。"],
-  ["ネクロバインダー", "アンコモン", "1", "スキル", "霊魂抽出", "敵はHP3を失う。ソウルを3枚山札に加える。"],
-  ["ネクロバインダー", "アンコモン", "1", "スキル", "激励", "保留。召喚3。オスティのHPを5回復する。"],
-  ["ネクロバインダー", "アンコモン", "3", "スキル", "憂鬱", "13ブロックを得る。誰かが死亡するたび、このカードのコストがエナジー1減少する。"],
-  ["ネクロバインダー", "アンコモン", "2", "スキル", "冥界", "このターン、他のプレイヤーがアタックでダメージを与えるたび、そのダメージに等しい破滅を付与する。"],
-  ["ネクロバインダー", "アンコモン", "1", "パワー", "骨強化", "オスティの攻撃は追加で4ダメージを与える。"],
-  ["ネクロバインダー", "アンコモン", "1", "パワー", "ソウルバウンド", "味方を1人選ぶ。あなたがソウルを1枚生成するたび、その味方の山札にソウルを1枚加える。"],
-  ["ネクロバインダー", "アンコモン", "0", "アタック", "まさに右腕", "オスティが4ダメージを与える。コストがエナジー2以上のカードをプレイするたび、これを捨て札から手札に戻す。"],
-  ["ネクロバインダー", "アンコモン", "2", "アタック", "分霊", "13ダメージを与える。ソウルを1枚、山札、手札、捨て札にそれぞれ加える。"],
-  ["ネクロバインダー", "アンコモン", "1", "スキル", "浄化", "召喚3。山札のカードを1枚廃棄する。"],
-  ["ネクロバインダー", "アンコモン", "1", "パワー", "影の衣", "破滅を付与するたび、3ブロックを得る。"],
   ["ネクロバインダー", "アンコモン", "1", "アタック", "ガラガラ", "オスティが7ダメージを与える。このターン中にオスティが攻撃した回数分、追加で繰り返す。"],
-  ["ネクロバインダー", "アンコモン", "1", "スキル", "採取", "捨て札にあるカードを3枚手札に加える。廃棄。"],
-  ["ネクロバインダー", "アンコモン", "1", "アタック", "ペールピアサー", "10ダメージを与える。次にプレイするエセリアルのコストは0。"],
-  ["ネクロバインダー", "アンコモン", "1", "アタック", "やっちゃえ", "オスティが5ダメージを与える。このターン、オスティがこの敵を攻撃するたび、召喚3。"],
-  ["ネクロバインダー", "アンコモン", "1", "アタック", "地底からの引き寄せ", "この戦闘中にプレイしたエセリアル1枚につき、5ダメージを与える。"],
-  ["ネクロバインダー", "アンコモン", "1", "パワー", "憑依", "ソウルをプレイするたび、ランダムな敵がHPを7失う。"],
-  ["ネクロバインダー", "アンコモン", "1", "パワー", "紙の嵐", "エセリアルを1枚引くたび、カードを1枚引く。"],
-  ["ネクロバインダー", "アンコモン", "4", "アタック", "埋葬", "52ダメージを与える。"],
-  ["ネクロバインダー", "アンコモン", "1", "スキル", "解析", "エセリアル。カードを3枚引く。"],
+  ["ネクロバインダー", "アンコモン", "1", "アタック", "絞首", "10ダメージを与える。この敵に与えるすべての絞首のダメージが2倍になる。"],
   ["ネクロバインダー", "アンコモン", "1", "アタック", "死の行進", "8ダメージを与える。自分のターン中に引いたカード1枚につき、追加で4ダメージを与える。"],
+  ["ネクロバインダー", "アンコモン", "1", "アタック", "地底からの引き寄せ", "この戦闘中にプレイしたエセリアル1枚につき、5ダメージを与える。"],
+  ["ネクロバインダー", "アンコモン", "1", "アタック", "力の吸収", "10ダメージを与える。捨て札にあるランダムなカードを2枚アップグレードする。"],
+  ["ネクロバインダー", "アンコモン", "1", "アタック", "解き放つ", "オスティが6ダメージを与える。オスティの現在HPに等しい追加ダメージを与える。"],
+  ["ネクロバインダー", "アンコモン", "1", "アタック", "ペイルピアサー", "10ダメージを与える。次にプレイするエセリアルのコストは0。"],
+  ["ネクロバインダー", "アンコモン", "1", "アタック", "骨の破片", "オスティが生存中の場合、すべての敵に9ダメージを与え、9ブロックを得る。オスティは死亡する。"],
+  ["ネクロバインダー", "アンコモン", "1", "アタック", "やっちゃえ", "オスティが5ダメージを与える。このターン、オスティがこの敵を攻撃するたび、召喚3。"],
+  ["ネクロバインダー", "アンコモン", "1", "スキル", "化膿", "脱力2を付与する。弱体2を付与する。廃棄。"],
+  ["ネクロバインダー", "アンコモン", "1", "スキル", "借り物の時間", "エナジー4を得る。このターン、カードのコストは1増加する。"],
+  ["ネクロバインダー", "アンコモン", "1", "スキル", "彼方への一瞥", "すべてのプレイヤーはソウルを3枚山札に加える。廃棄。"],
+  ["ネクロバインダー", "アンコモン", "1", "スキル", "虚脱の魔手", "エセリアル。ターン終了時まで敵は筋力8を失う。"],
+  ["ネクロバインダー", "アンコモン", "1", "スキル", "激励", "保留。召喚3。オスティのHPを5回復する。"],
+  ["ネクロバインダー", "アンコモン", "1", "スキル", "採取", "捨て札にあるカードを3枚手札に加える。廃棄。"],
+  ["ネクロバインダー", "アンコモン", "1", "スキル", "浄化", "召喚3。山札のカードを1枚廃棄する。"],
+  ["ネクロバインダー", "アンコモン", "1", "スキル", "逃げ場なし", "破滅10を付与する。敵にすでに付与されている破滅10につき、追加で破滅5を付与する。"],
+  ["ネクロバインダー", "アンコモン", "1", "スキル", "霊魂抽出", "敵はHP3を失う。ソウルを3枚山札に加える。"],
+  ["ネクロバインダー", "アンコモン", "1", "パワー", "カウントダウン", "ターン開始時、ランダムな敵に破滅6を付与する。"],
+  ["ネクロバインダー", "アンコモン", "1", "パワー", "影の衣", "破滅を付与するたび、3ブロックを得る。"],
+  ["ネクロバインダー", "アンコモン", "1", "パワー", "紙の嵐", "エセリアルを1枚引くたび、カードを1枚引く。"],
+  ["ネクロバインダー", "アンコモン", "1", "パワー", "死の舞踏", "コストが2以上のカードをプレイするたび、4ブロックを得る。"],
+  ["ネクロバインダー", "アンコモン", "1", "パワー", "ソウルバウンド", "味方を1人選ぶ。あなたがソウルを1枚生成するたび、その味方の山札にソウルを1枚加える。"],
+  ["ネクロバインダー", "アンコモン", "1", "パワー", "憑依", "ソウルをプレイするたび、ランダムな敵がHPを7失う。"],
+  ["ネクロバインダー", "アンコモン", "1", "パワー", "フレンドシップ", "筋力2を失う。ターン開始時、エナジー1を得る。"],
+  ["ネクロバインダー", "アンコモン", "1", "パワー", "骨強化", "オスティの攻撃は追加で4ダメージを与える。"],
+  ["ネクロバインダー", "アンコモン", "2", "アタック", "ハイタッチ", "オスティがすべての敵に11ダメージを与え、弱体2を付与する。"],
+  ["ネクロバインダー", "アンコモン", "2", "アタック", "分霊", "13ダメージを与える。ソウルを1枚、山札、手札、捨て札にそれぞれ加える。"],
+  ["ネクロバインダー", "アンコモン", "2", "アタック", "ぺしゃんこ", "オスティが12ダメージを与える。このターン、オスティがすでに攻撃している場合、このカードのコストは0。"],
+  ["ネクロバインダー", "アンコモン", "2", "スキル", "デスブリンガー", "すべての敵に破滅21と脱力1を付与する。"],
+  ["ネクロバインダー", "アンコモン", "2", "スキル", "ヘイト稼ぎ", "召喚4。7ブロックを得る。"],
+  ["ネクロバインダー", "アンコモン", "2", "スキル", "骨の軍団", "すべてのプレイヤーは、召喚6。"],
+  ["ネクロバインダー", "アンコモン", "2", "スキル", "冥界", "このターン、他のプレイヤーがアタックでダメージを与えるたび、そのダメージに等しい破滅を付与する。廃棄。"],
+  ["ネクロバインダー", "アンコモン", "2", "パワー", "呪肉の奇術", "敵にデバフを付与するたび、その敵は9ダメージを受ける。"],
+  ["ネクロバインダー", "アンコモン", "4", "アタック", "埋葬", "52ダメージを与える。"],
 
-  // --- レア (27枚) ---
-  ["ネクロバインダー", "レア", "3", "パワー", "領域", "エセリアル。ターン開始時、エナジー1を得て追加でカードを1枚引く。"],
-  ["ネクロバインダー", "レア", "0", "パワー", "ニューロサージ", "エナジー3を得る。カードを2枚引く。ターン開始時、自身に破滅3を付与する。"],
-  ["ネクロバインダー", "レア", "1", "パワー", "虚空の呼び声", "ターン開始時、ランダムなカードを1枚手札に加える。それはエセリアルを得る。"],
-  ["ネクロバインダー", "レア", "3", "スキル", "蘇生", "召喚20。廃棄。"],
-  ["ネクロバインダー", "レア", "3", "スキル", "終末の日", "すべての敵に破滅29を付与する。現在のHP以上の破滅が蓄積している敵を即死させる。"],
-  ["ネクロバインダー", "レア", "X", "アタック", "根絶", "保留。11ダメージをX回与える。"],
-  ["ネクロバインダー", "レア", "2", "アタック", "大鎌", "13ダメージを与える。このカードのダメージが永続的に5増加する。廃棄。"],
-  ["ネクロバインダー", "レア", "1", "アタック", "絞首", "10ダメージを与える。この敵に与えるすべての絞首のダメージが2倍になる。"],
-  ["ネクロバインダー", "レア", "2", "パワー", "監視モード", "ターン開始時、敵意の眼差しを1枚手札に加える。"],
-  ["ネクロバインダー", "レア", "0", "スキル", "不死", "7ブロックを得る。このカードのコピーを1枚捨て札に加える。"],
-  ["ネクロバインダー", "レア", "1", "スキル", "彼方への一瞥", "すべてのプレイヤーはソウルを3枚山札に加える。廃棄。"],
-  ["ネクロバインダー", "レア", "0", "スキル", "オブリビオン", "このターン、カードをプレイするたび、対象の敵に破滅3を付与する。"],
-  ["ネクロバインダー", "レア", "3", "アタック", "握り潰し", "オスティが25ダメージを与える。他のすべてのオスティのアタック1枚につき、追加で5ダメージを与える。"],
-  ["ネクロバインダー", "レア", "2", "パワー", "不協和音", "すべてのプレイヤーによってカードが33枚引かれるたび、ランダムな敵に66ダメージを与える"],
-  ["ネクロバインダー", "レア", "2", "パワー", "ネクロマスタリー", "召喚5。オスティがHPを失うたび、すべての敵が同じ値のHPを失う。"],
-  ["ネクロバインダー", "レア", "3", "パワー", "死神化", "アタックでダメージを与えるたび、そのダメージに等しい破滅を付与する。"],
-  ["ネクロバインダー", "レア", "1", "スキル", "変貌", "手札のカード1枚にリプレイを付与する。そのコストはエナジー1増加する。廃棄。"],
-  ["ネクロバインダー", "レア", "0", "スキル", "運命共同体", "筋力2を失う。敵は筋力2を失う。廃棄。"],
-  ["ネクロバインダー", "レア", "9", "アタック", "バンシーの叫び", "すべての敵に33ダメージを与える。この戦闘中にプレイしたエセリアル1枚につき、コストがエナジー1減少する。"],
-  ["ネクロバインダー", "レア", "1", "スキル", "降霊術", "エセリアル。山札のカード1枚をソウルに変化させる。"],
-  ["ネクロバインダー", "レア", "1", "パワー", "灰の精霊", "エセリアルをプレイするたび、4ブロックを得る。"],
   ["ネクロバインダー", "レア", "0", "アタック", "ミザリー", "7ダメージを与える。対象の敵に付与しているすべてのデバフを、他のすべての敵にも付与する。"],
-  ["ネクロバインダー", "レア", "2", "アタック", "刻限", "対象の敵に付与されている破滅に等しいダメージを与える。"],
-  ["ネクロバインダー", "レア", "1", "パワー", "魂喰らい", "ソウルをプレイするたび、召喚1。"],
+  ["ネクロバインダー", "レア", "0", "パワー", "ニューロサージ", "エナジー3を得る。カードを2枚引く。ターン開始時、自身に破滅3を付与する。"],
+  ["ネクロバインダー", "レア", "X", "アタック", "根絶", "保留。11ダメージをX回与える。"],
+  ["ネクロバインダー", "レア", "1", "アタック", "守護者", "オスティが10ダメージを与える。追加でオスティの最大HPに等しいダメージを与える。"],
+  ["ネクロバインダー", "レア", "1", "アタック", "衰弱", "10ダメージを与える。次の2ターンの間、この敵に対する弱体と脱力の効果が2倍になる。"],
   ["ネクロバインダー", "レア", "1", "アタック", "ソウルストーム", "9ダメージを与える。廃棄札にあるソウル1枚につき、追加で4ダメージを与える。"],
+  ["ネクロバインダー", "レア", "1", "アタック", "種まき", "保留。すべての敵に8ダメージを与える。"],
   ["ネクロバインダー", "レア", "1", "スキル", "生贄", "保留。オスティが生存中の場合、彼を死亡させ、その最大HPの3倍のブロックを得る。"],
+  ["ネクロバインダー", "レア", "1", "スキル", "解析", "エセリアル。カードを3枚引く。"],
+  ["ネクロバインダー", "レア", "1", "スキル", "降霊術", "エセリアル。山札のカード1枚をソウルに変化させる。"],
+  ["ネクロバインダー", "レア", "1", "スキル", "変貌", "手札のカード1枚にリプレイを付与する。そのコストは1増加する。廃棄。"],
+  ["ネクロバインダー", "レア", "1", "パワー", "殺意", "エセリアル。毎ターン、最初のアタックは追加で50%のダメージを与える。"],
+  ["ネクロバインダー", "レア", "1", "パワー", "虚空の呼び声", "ターン開始時、ランダムなカードを1枚手札に加える。それはエセリアルを得る。"],
+  ["ネクロバインダー", "レア", "1", "パワー", "魂喰らい", "ソウルをプレイするたび、召喚1。"],
+  ["ネクロバインダー", "レア", "1", "パワー", "灰の精霊", "エセリアルをプレイするたび、4ブロックを得る。"],
+  ["ネクロバインダー", "レア", "2", "アタック", "大鎌", "13ダメージを与える。このカードのダメージが永続的に5増加する。廃棄。"],
+  ["ネクロバインダー", "レア", "2", "アタック", "刻限", "対象の敵に付与されている破滅に等しいダメージを与える。"],
   ["ネクロバインダー", "レア", "2", "スキル", "亡霊の儀", "廃棄札にあるすべてのエセリアルをプレイする。廃棄。"],
+  ["ネクロバインダー", "レア", "2", "パワー", "監視モード", "ターン開始時、索敵の眼差しを1枚手札に加える。"],
+  ["ネクロバインダー", "レア", "2", "パワー", "禁断の魔導書", "戦闘終了時、デッキからカードを1枚削除してもよい。永劫。"],
+  ["ネクロバインダー", "レア", "2", "パワー", "ネクロマスタリー", "召喚5。オスティがHPを失うたび、すべての敵が同じ値のHPを失う。"],
+  ["ネクロバインダー", "レア", "2", "パワー", "不協和音", "すべてのプレイヤーによってカードが33枚引かれるたび、ランダムな敵に66ダメージを与える。"],
+  ["ネクロバインダー", "レア", "3", "アタック", "刈り取り", "保留。27ダメージを与える。"],
+  ["ネクロバインダー", "レア", "3", "アタック", "握り潰し", "オスティが25ダメージを与える。他のすべてのオスティのアタック1枚につき、追加で5ダメージを与える。"],
+  ["ネクロバインダー", "レア", "3", "スキル", "終末の日", "すべての敵に破滅29を付与する。現在のHP以上の破滅が蓄積している敵を即死させる。"],
+  ["ネクロバインダー", "レア", "3", "スキル", "蘇生", "召喚20。廃棄。"],
+  ["ネクロバインダー", "レア", "3", "パワー", "死神化", "アタックでダメージを与えるたび、そのダメージに等しい破滅を付与する。"],
+  ["ネクロバインダー", "レア", "3", "パワー", "領域", "エセリアル。ターン開始時、エナジー1を得て追加でカードを1枚引く。"],
+  ["ネクロバインダー", "レア", "9", "アタック", "バンシーの叫び", "すべての敵に33ダメージを与える。この戦闘中にプレイしたエセリアル1枚につき、コストが1減少する。"],
 
-  // --- エンシェント (2枚) ---
-  ["ネクロバインダー", "エンシェント", "1", "アタック", "守護者", "オスティが10ダメージを与える。追加でオスティの最大HPに等しいダメージを与える。"],
-  ["ネクロバインダー", "エンシェント", "2", "パワー", "禁断の魔導書", "戦闘終了時、デッキからカードを1枚削除してもよい。永劫。"],
-
-  // ================= 5. ディフェクト (全91枚) =================
-  // --- ベーシック (4枚) ---
-  ["ディフェクト", "ベーシック", "1", "スキル", "ザップ", "ライトニング1を生成する。"],
-  ["ディフェクト", "ベーシック", "1", "アタック", "ストライク", "6ダメージを与える。"],
-  ["ディフェクト", "ベーシック", "1", "スキル", "デュアルキャスト", "右端のオーブを2回解放する。"],
-  ["ディフェクト", "ベーシック", "1", "スキル", "防御", "5ブロックを得る。"],
-
-  // --- コモン (20枚) ---
-  ["ディフェクト", "コモン", "0", "アタック", "目潰し", "3ダメージを与える。敵が攻撃を予定している場合、脱力1を付与する。"],
-  ["ディフェクト", "コモン", "1", "スキル", "ホログラム", "3ブロックを得る。捨て札からカードを1枚手札に加える。廃棄。"],
-  ["ディフェクト", "コモン", "1", "スキル", "バッテリー充電", "7ブロックを得る。次のターン、エナジー1を得る。"],
-  ["ディフェクト", "コモン", "1", "アタック", "寒波", "6ダメージを与える。フロスト1を生成する。"],
-  ["ディフェクト", "コモン", "0", "アタック", "爪", "3ダメージを与える。この戦闘中、すべての《爪》のダメージが2増加する。"],
-  ["ディフェクト", "コモン", "0", "スキル", "緊急回避", "6ブロックを得る。めまいを1枚捨て札に加える。"],
-  ["ディフェクト", "コモン", "1", "スキル", "避雷針", "4ブロックを得る。次の2ターンの間、ターン開始時にライトニング1を生成する。"],
-  ["ディフェクト", "コモン", "1", "アタック", "ボールライトニング", "7ダメージを与える。ライトニング1を生成する。"],
-  ["ディフェクト", "コモン", "1", "スキル", "冷静沈着", "フロスト1を生成する。カードを1枚引く。"],
-  ["ディフェクト", "コモン", "0", "スキル", "加速！", "エナジー2を得る。虚無を1枚捨て札に加える。"],
+  // ================= 5. ディフェクト (92枚) =================
+  ["ディフェクト", "コモン", "0", "アタック", "爪", "3ダメージを与える。この戦闘中、すべての爪のダメージが2増加する。"],
+  ["ディフェクト", "コモン", "0", "アタック", "テスラコイル", "3ダメージを与える。敵に対し、すべてのライトニングの自動効果を発動する。"],
   ["ディフェクト", "コモン", "0", "アタック", "ビームセル", "3ダメージを与える。弱体1を付与する。"],
-  ["ディフェクト", "コモン", "1", "アタック", "ヘドロ投げ", "4ダメージを3回与える。粘液を1枚捨て札に加える。"],
-  ["ディフェクト", "コモン", "1", "アタック", "集中砲火", "生成されたオーブ1つにつき、5ダメージを与える。"],
-  ["ディフェクト", "コモン", "1", "アタック", "コンパイル・ドライバ", "7ダメージを与える。生成中のオーブ1種類につきカードを1枚引く。"],
-  ["ディフェクト", "コモン", "1", "アタック", "フォーカスストライク", "9ダメージを与える。ターン終了時まで集中力1を得る。"],
-  ["ディフェクト", "コモン", "1", "スキル", "跳躍", "9ブロックを得る。"],
-  ["ディフェクト", "コモン", "1", "アタック", "モメンタムストライク", "11ダメージを与える。このカードのコストが0に減少する。"],
+  ["ディフェクト", "コモン", "0", "アタック", "目潰し", "3ダメージを与える。敵が攻撃を予定している場合、脱力1を付与する。"],
+  ["ディフェクト", "コモン", "0", "スキル", "加速！", "エナジー2を得る。虚無を1枚捨て札に加える。"],
+  ["ディフェクト", "コモン", "0", "スキル", "緊急回避", "6ブロックを得る。めまいを1枚捨て札に加える。"],
   ["ディフェクト", "コモン", "0", "スキル", "ホットフィックス", "ターン終了時まで集中力2を得る。廃棄。"],
-  ["ディフェクト", "コモン", "2", "アタック", "大騒ぎ", "6ダメージを2回与える。山札からランダムなアタックを1枚プレイする。"],
+  ["ディフェクト", "コモン", "1", "アタック", "寒波", "6ダメージを与える。フロスト1を生成する。"],
+  ["ディフェクト", "コモン", "1", "アタック", "コンパイル・ドライバ", "7ダメージを与える。生成中のオーブ1種類につきカードを1枚引く。"],
+  ["ディフェクト", "コモン", "1", "アタック", "ストライク", "6ダメージを与える。"],
+  ["ディフェクト", "コモン", "1", "アタック", "集中砲火", "生成されたオーブ1つにつき、5ダメージを与える。"],
   ["ディフェクト", "コモン", "1", "アタック", "ビーム一掃", "すべての敵に6ダメージを与える。カードを1枚引く。"],
+  ["ディフェクト", "コモン", "1", "アタック", "フォーカスストライク", "9ダメージを与える。ターン終了時まで集中力1を得る。"],
+  ["ディフェクト", "コモン", "1", "アタック", "ボールライトニング", "7ダメージを与える。ライトニング1を生成する。"],
+  ["ディフェクト", "コモン", "1", "アタック", "モメンタムストライク", "11ダメージを与える。このカードのコストが0に減少する。"],
+  ["ディフェクト", "コモン", "1", "スキル", "ガラス細工", "5ブロックを得る。グラス1を生成する。"],
+  ["ディフェクト", "コモン", "1", "スキル", "ザップ", "ライトニング1を生成する。"],
+  ["ディフェクト", "コモン", "1", "スキル", "スタック", "捨て札の枚数に等しいブロックを得る。"],
+  ["ディフェクト", "コモン", "1", "スキル", "跳躍", "9ブロックを得る。"],
+  ["ディフェクト", "コモン", "1", "スキル", "デュアルキャスト", "右端のオーブを2回解放する。"],
+  ["ディフェクト", "コモン", "1", "スキル", "バッテリー充電", "7ブロックを得る。次のターン、エナジー1を得る。"],
+  ["ディフェクト", "コモン", "1", "スキル", "防御", "5ブロックを得る。"],
+  ["ディフェクト", "コモン", "1", "スキル", "ホログラム", "3ブロックを得る。捨て札からカードを1枚手札に加える。廃棄。"],
+  ["ディフェクト", "コモン", "1", "スキル", "冷静沈着", "フロスト1を生成する。カードを1枚引く。"],
 
-  // --- アンコモン (38枚) ---
-  ["ディフェクト", "アンコモン", "2", "スキル", "氷河", "6ブロックを得る。フロスト2を生成する。"],
-  ["ディフェクト", "アンコモン", "0", "スキル", "寒気", "敵1体につきフロスト1を生成する。廃棄。"],
-  ["ディフェクト", "アンコモン", "2", "スキル", "冬眠", "このターン、自身のフロストはすべての味方にブロックを与える。フロスト2を生成する。"],
-  ["ディフェクト", "アンコモン", "1", "スキル", "エナジーサージ", "すべてのプレイヤーはエナジー2を得る。廃棄。"],
-  ["ディフェクト", "アンコモン", "2", "スキル", "シャドウシールド", "11ブロックを得る。ダーク1を生成する。"],
-  ["ディフェクト", "アンコモン", "1", "スキル", "ガラス細工", "5ブロックを得る。グラス1を生成する。"],
-  ["ディフェクト", "アンコモン", "0", "スキル", "起動シーケンス", "天賦。10ブロックを得る。廃棄。"],
-  ["ディフェクト", "アンコモン", "3", "アタック", "屈折", "10ダメージを2回与える。グラス2を生成する。"],
-  ["ディフェクト", "アンコモン", "1", "スキル", "ホワイトノイズ", "ランダムなパワーを1枚手札に加える。このターン、それはコストを支払わずにプレイできる。廃棄。"],
   ["ディフェクト", "アンコモン", "0", "アタック", "FTL", "5ダメージを与える。このターン、プレイしたカードが3枚未満の場合、カードを1枚引く。"],
-  ["ディフェクト", "アンコモン", "2", "アタック", "ヌル", "10ダメージを与える。脱力1を付与する。ダーク1を生成する。"],
+  ["ディフェクト", "アンコモン", "0", "アタック", "螺旋ドリル", "このターン中、他のカードに支払ったエナジー1つにつき、3ダメージを与える。"],
   ["ディフェクト", "アンコモン", "0", "スキル", "オーバークロック", "カードを2枚引く。火傷を1枚捨て札に加える。"],
-  ["ディフェクト", "アンコモン", "2", "パワー", "肉体改造", "オーブスロットを1個失う。筋力2を得る。敏捷2を得る。"],
-  ["ディフェクト", "アンコモン", "1", "スキル", "イグニッション", "他のプレイヤー1人がプラズマを生成する。廃棄。"],
-  ["ディフェクト", "アンコモン", "2", "アタック", "ロケットパンチ", "13ダメージを与える。カードを1枚引く。状態異常を作成するたび、プレイするまでこのカードのコストが1減少する。"],
-  ["ディフェクト", "アンコモン", "1", "パワー", "サンダー", "ライトニングを解放するたび、命中した各敵に8ダメージを与える。"],
-  ["ディフェクト", "アンコモン", "1", "スキル", "暗黒", "ダーク1を生成する。すべてのダークオーブの自動効果を発動する。"],
-  ["ディフェクト", "アンコモン", "1", "パワー", "コンデンサ", "オーブスロットを2得る。"],
-  ["ディフェクト", "アンコモン", "2", "パワー", "野性", "毎ターン、コスト0のアタックをプレイするたび、そのカードを手札に戻す（1ターンにつき1枚まで）。"],
-  ["ディフェクト", "アンコモン", "1", "スキル", "強行突破", "13ブロックを得る。負傷を2枚捨て札に加える。"],
-  ["ディフェクト", "アンコモン", "1", "スキル", "圧縮", "6ブロックを得る。手札にあるすべての状態異常を燃料に変化させる。"],
-  ["ディフェクト", "アンコモン", "0", "アタック", "テスラコイル", "3ダメージを与える。敵に対し、すべてのライトニングの自動効果を発動する。"],
-  ["ディフェクト", "アンコモン", "1", "パワー", "ヘイルストーム", "ターン終了時、フロストを生成中の場合、すべての敵に6ダメージを与える。"],
-  ["ディフェクト", "アンコモン", "1", "パワー", "サブルーチン", "パワーをプレイするたび、エナジー1を得る。"],
-  ["ディフェクト", "アンコモン", "3", "アタック", "切断", "26ダメージを与える。これで敵を倒した時、エナジー3を得る。"],
-  ["ディフェクト", "アンコモン", "1", "スキル", "スキム", "カードを3枚引く。"],
-  ["ディフェクト", "アンコモン", "1", "パワー", "煙突", "状態異常を作成するたび、すべての敵に5ダメージを与える。"],
-  ["ディフェクト", "アンコモン", "1", "パワー", "ループ", "ターン開始時、右端にあるオーブの自動効果を発動する。"],
-  ["ディフェクト", "アンコモン", "1", "パワー", "ストーム", "パワーをプレイするたび、ライトニング1を生成する。"],
-  ["ディフェクト", "アンコモン", "1", "パワー", "反復", "毎ターン、最初に状態異常を引いた時、カードを2枚引く。"],
+  ["ディフェクト", "アンコモン", "0", "スキル", "寒気", "敵1体につきフロスト1を生成する。廃棄。"],
+  ["ディフェクト", "アンコモン", "0", "スキル", "起動シーケンス", "天賦。10ブロックを得る。廃棄。"],
+  ["ディフェクト", "アンコモン", "0", "スキル", "再起動", "すべてのカードを山札に混ぜてシャッフルする。カードを4枚引く。廃棄。"],
   ["ディフェクト", "アンコモン", "X", "スキル", "テンペスト", "ライトニングXを生成する。"],
   ["ディフェクト", "アンコモン", "1", "アタック", "スクレイプ", "7ダメージを与える。カードを4枚引く。この方法で引いたカードのうち、コストが0でないものを捨てる。"],
+  ["ディフェクト", "アンコモン", "1", "アタック", "ヘドロ投げ", "4ダメージを3回与える。粘液を1枚捨て札に加える。"],
+  ["ディフェクト", "アンコモン", "1", "スキル", "圧縮", "6ブロックを得る。手札にあるすべての状態異常を燃料に変化させる。"],
+  ["ディフェクト", "アンコモン", "1", "スキル", "暗黒", "ダーク1を生成する。すべてのダークオーブの自動効果を発動する。"],
+  ["ディフェクト", "アンコモン", "1", "スキル", "イグニッション", "他のプレイヤー1人がプラズマを生成する。廃棄。"],
+  ["ディフェクト", "アンコモン", "1", "スキル", "エナジーサージ", "すべてのプレイヤーはエナジー2を得る。廃棄。"],
+  ["ディフェクト", "アンコモン", "1", "スキル", "強行突破", "13ブロックを得る。負傷を2枚捨て札に加える。"],
+  ["ディフェクト", "アンコモン", "1", "スキル", "混沌", "ランダムなオーブを1個生成する。"],
+  ["ディフェクト", "アンコモン", "1", "スキル", "スキム", "カードを3枚引く。"],
+  ["ディフェクト", "アンコモン", "1", "スキル", "ダブルエナジー", "エナジーを2倍にする。廃棄。"],
   ["ディフェクト", "アンコモン", "1", "スキル", "同期", "ターン終了時まで生成中のオーブ1種類につき、集中力1を得る。"],
   ["ディフェクト", "アンコモン", "1", "スキル", "廃品回収", "カードを1枚廃棄する。次のターン、エナジー2を得る。"],
+  ["ディフェクト", "アンコモン", "1", "スキル", "避雷針", "4ブロックを得る。次の2ターンの間、ターン開始時にライトニング1を生成する。"],
+  ["ディフェクト", "アンコモン", "1", "スキル", "ホワイトノイズ", "ランダムなパワーを1枚手札に加える。このターン、それはコストを支払わずにプレイできる。廃棄。"],
+  ["ディフェクト", "アンコモン", "1", "スキル", "模倣学習", "他のプレイヤー1人を選ぶ。次にそのプレイヤーがパワーをプレイする時、自身はそのコピーをプレイする（2回まで）。"],
   ["ディフェクト", "アンコモン", "1", "スキル", "融合", "プラズマ1を生成する。廃棄。"],
-  ["ディフェクト", "アンコモン", "1", "スキル", "ダブルエナジー", "エナジーを2倍にする。廃棄。"],
-  ["ディフェクト", "アンコモン", "1", "スキル", "混沌", "ランダムなオーブを1個生成する。"],
-  ["ディフェクト", "アンコモン", "2", "アタック", "シンセシス", "14ダメージを与える。次にプレイするパワーのコストが0。"],
+  ["ディフェクト", "アンコモン", "1", "パワー", "煙突", "状態異常を作成するたび、すべての敵に5ダメージを与える。"],
+  ["ディフェクト", "アンコモン", "1", "パワー", "コンデンサ", "オーブスロットを2得る。"],
+  ["ディフェクト", "アンコモン", "1", "パワー", "サブルーチン", "パワーをプレイするたび、エナジー1を得る。"],
+  ["ディフェクト", "アンコモン", "1", "パワー", "サンダー", "ライトニングを解放するたび、命中した各敵に8ダメージを与える。"],
+  ["ディフェクト", "アンコモン", "1", "パワー", "ストーム", "パワーをプレイするたび、ライトニング1を生成する。"],
+  ["ディフェクト", "アンコモン", "1", "パワー", "デフラグ", "集中力1を得る。"],
+  ["ディフェクト", "アンコモン", "1", "パワー", "反復", "毎ターン、最初に状態異常を引いた時、カードを2枚引く。"],
+  ["ディフェクト", "アンコモン", "1", "パワー", "ヘイルストーム", "ターン終了時、フロストを生成中の場合、すべての敵に6ダメージを与える。"],
+  ["ディフェクト", "アンコモン", "1", "パワー", "ループ", "ターン開始時、右端にあるオーブの自動効果を発動する。"],
+  ["ディフェクト", "アンコモン", "1", "パワー", "冷却材", "ターン開始時、生成中のオーブ1種類につき2ブロックを得る。"],
+  ["ディフェクト", "アンコモン", "2", "アタック", "大騒ぎ", "6ダメージを2回与える。山札からランダムなアタックを1枚プレイする。"],
+  ["ディフェクト", "アンコモン", "2", "アタック", "ヌル", "10ダメージを与える。脱力1を付与する。ダーク1を生成する。"],
+  ["ディフェクト", "アンコモン", "2", "アタック", "フラックキャノン", "すべての状態異常を廃棄する。廃棄したカード1枚につき、ランダムな敵に8ダメージを与える。"],
+  ["ディフェクト", "アンコモン", "2", "アタック", "ロケットパンチ", "13ダメージを与える。カードを1枚引く。状態異常を作成するたび、プレイするまでこのカードのコストが1減少する。"],
+  ["ディフェクト", "アンコモン", "2", "スキル", "氷河", "6ブロックを得る。フロスト2を生成する。"],
+  ["ディフェクト", "アンコモン", "2", "スキル", "シャドウシールド", "11ブロックを得る。ダーク1を生成する。"],
+  ["ディフェクト", "アンコモン", "2", "スキル", "冬眠", "このターン、自身のフロストはすべての味方にブロックを与える。フロスト2を生成する。"],
+  ["ディフェクト", "アンコモン", "2", "パワー", "野性", "毎ターン、コスト0のアタックをプレイするたび、そのカードを手札に戻す（1ターンにつき1枚まで）。"],
 
-  // --- レア (27枚) ---
-  ["ディフェクト", "レア", "3", "パワー", "反響化", "エセリアル。毎ターン、最初にプレイするカードをもう一度プレイする。"],
-  ["ディフェクト", "レア", "1", "パワー", "デフラグ", "集中力1を得る。"],
   ["ディフェクト", "レア", "0", "スキル", "改造", "オーブスロットを1個得る。カードを1枚引く。このカードのコストが1増加する。"],
-  ["ディフェクト", "レア", "3", "アタック", "アイスランス", "19ダメージを与える。フロスト3を生成する。"],
+  ["ディフェクト", "レア", "0", "スキル", "超臨界", "エナジー4を得る。廃棄。"],
+  ["ディフェクト", "レア", "X", "スキル", "マルチキャスト", "右端のオーブをX回解放する。"],
+  ["ディフェクト", "レア", "1", "アタック", "粉砕", "すべての敵に7ダメージを与える。すべてのオーブを2回解放する。廃棄。"],
+  ["ディフェクト", "レア", "1", "スキル", "遺伝的アルゴリズム", "1ブロックを得る。このカードのブロック値が永続的に3増加する。廃棄。"],
+  ["ディフェクト", "レア", "1", "スキル", "クアッドキャスト", "右端のオーブを4回解放する。"],
+  ["ディフェクト", "レア", "1", "スキル", "信号増幅", "次にプレイするパワーをもう1回プレイする。廃棄。"],
   ["ディフェクト", "レア", "1", "パワー", "機械学習", "ターン開始時、追加でカードを1枚引く。"],
   ["ディフェクト", "レア", "1", "パワー", "スピナー", "ターン開始時、グラス1を生成する。"],
-  ["ディフェクト", "レア", "1", "スキル", "遺伝的アルゴリズム", "1ブロックを得る。このカードのブロック値が永続的に3増加する。廃棄。"],
-  ["ディフェクト", "レア", "0", "スキル", "超臨界", "エナジー4を得る。廃棄。"],
-  ["ディフェクト", "レア", "2", "パワー", "バッファー", "次にHPを失う時、それを1回無効化する。"],
-  ["ディフェクト", "レア", "1", "アタック", "粉砕", "すべての敵に7ダメージを与える。すべてのオーブを2回解放する。廃棄。"],
-  ["ディフェクト", "レア", "2", "アタック", "オール・フォー・ワン", "10ダメージを与える。捨て札にあるすべての0コストのカードを手札に加える。"],
+  ["ディフェクト", "レア", "1", "パワー", "認知偏向", "集中力5を得る。ターン開始時、集中力1を失う。"],
   ["ディフェクト", "レア", "1", "パワー", "災い転じて", "状態異常を作成するたび、ランダムなオーブを1つ生成する。"],
-  ["ディフェクト", "レア", "1", "パワー", "冷却材", "ターン開始時、生成中のオーブ1種類につき2ブロックを得る。"],
-  ["ディフェクト", "レア", "2", "アタック", "フラックキャノン", "すべての状態異常を廃棄する。廃棄したカード1枚につき、ランダムな敵に8ダメージを与える。"],
-  ["ディフェクト", "レア", "1", "スキル", "模倣学習", "他のプレイヤー1人を選ぶ。次にそのプレイヤーがパワーをプレイする時、自身はそのコピーをプレイする（2回まで）。"],
   ["ディフェクト", "レア", "1", "パワー", "ワン・フォー・オール", "すべてのプレイヤーの0コストのアタックは、追加で3ダメージを与える。"],
   ["ディフェクト", "レア", "2", "アタック", "アダプティブストライク", "18ダメージを与える。このカードの0コストのコピーを1枚捨て札に加える。"],
-  ["ディフェクト", "レア", "3", "パワー", "クリエイティブAI", "ターン開始時、ランダムなパワーを1枚手札に加える。"],
-  ["ディフェクト", "レア", "0", "アタック", "螺旋ドリル", "このターン中、他のカードに支払ったエナジー1つにつき、3ダメージを与える。"],
-  ["ディフェクト", "レア", "0", "スキル", "再起動", "すべてのカードを山札に混ぜてシャッフルする。カードを4枚引く。廃棄。"],
-  ["ディフェクト", "レア", "3", "スキル", "電圧上昇", "この戦闘中に生成したライトニングの数に等しいライトニングを生成する。廃棄。"],
-  ["ディフェクト", "レア", "2", "スキル", "レインボー", "ライトニング1を生成する。フロスト1を生成する。ダーク1を生成する。廃棄。"],
+  ["ディフェクト", "レア", "2", "アタック", "オール・フォー・ワン", "10ダメージを与える。捨て札にあるすべての0コストのカードを手札に加える。"],
+  ["ディフェクト", "レア", "2", "アタック", "シンセシス", "14ダメージを与える。次にプレイするパワーのコストが0。"],
   ["ディフェクト", "レア", "2", "アタック", "ハイパービーム", "すべての敵に24ダメージを与える。このターン、集中力3を失う。"],
-  ["ディフェクト", "レア", "1", "スキル", "信号増幅", "次にプレイするパワーをもう1回プレイする。廃棄。"],
+  ["ディフェクト", "レア", "2", "スキル", "レインボー", "ライトニング1を生成する。フロスト1を生成する。ダーク1を生成する。廃棄。"],
   ["ディフェクト", "レア", "2", "パワー", "貪る影", "ダーク2を生成する。ターン終了時、左端のオーブを解放する。"],
-  ["ディフェクト", "レア", "X", "スキル", "マルチキャスト", "右端のオーブをX回解放する。"],
-  ["ディフェクト", "レア", "5", "アタック", "メテオストライク", "24ダメージを与える。プラズマ3を生成する。"],
-
-  // --- エンシェント (2枚) ---
-  ["ディフェクト", "エンシェント", "1", "スキル", "クアッドキャスト", "右端のオーブを4回解放する。"],
-  ["ディフェクト", "エンシェント", "1", "パワー", "認知偏向", "集中力5を得る。ターン開始時、集中力1を失う。"]
+  ["ディフェクト", "レア", "2", "パワー", "肉体改造", "オーブスロットを1個失う。筋力2を得る。敏捷2を得る。"],
+  ["ディフェクト", "レア", "2", "パワー", "バッファー", "次にHPを失う時、それを1回無効化する。"],
+  ["ディフェクト", "レア", "3", "アタック", "アイスランス", "19ダメージを与える。フロスト3を生成する。"],
+  ["ディフェクト", "レア", "3", "アタック", "屈折", "10ダメージを2回与える。グラス2を生成する。"],
+  ["ディフェクト", "レア", "3", "アタック", "切断", "26ダメージを与える。これで敵を倒した時、エナジー3を得る。"],
+  ["ディフェクト", "レア", "3", "スキル", "電圧上昇", "この戦闘中に生成したライトニングの数に等しいライトニングを生成する。廃棄。"],
+  ["ディフェクト", "レア", "3", "パワー", "クリエイティブAI", "ターン開始時、ランダムなパワーを1枚手札に加える。"],
+  ["ディフェクト", "レア", "3", "パワー", "反響化", "エセリアル。毎ターン、最初にプレイするカードをもう一度プレイする。"],
+  ["ディフェクト", "レア", "5", "アタック", "メテオストライク", "24ダメージを与える。プラズマ3を生成する。"]
 ];
 
-// ひらがな・カタカナ正規化
-function normalizeKana(str) {
-  return str
-    .toLowerCase()
-    .replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60))
-    .replace(/[・\s\-ー！!？?《》「」]/g, "");
+// =========================================================================
+// ソート順位定義（キャラ順 → レアリティ順 → コスト順: 0 → X → 1以上昇順）
+// =========================================================================
+const CHAR_ORDER = {
+  "アイアンクラッド": 1,
+  "サイレント": 2,
+  "リージェント": 3,
+  "ネクロバインダー": 4,
+  "ディフェクト": 5
+};
+
+const RARITY_ORDER = {
+  "コモン": 1,
+  "アンコモン": 2,
+  "レア": 3
+};
+
+function costSortValue(costStr) {
+  if (costStr === "0") return 0;
+  if (costStr === "X") return 0.5;
+  const n = parseInt(costStr, 10);
+  return isNaN(n) ? 99 : n;
 }
 
-// キーワード抽出（推測テーブル比較用）
-const KEYWORD_RULES = [
-  { label: "ダメージ", test: t => /ダメージ/.test(t) },
-  { label: "ブロック", test: t => /ブロック|Block/i.test(t) },
-  { label: "ドロー", test: t => /引く|引いた|引きたび/.test(t) },
-  { label: "廃棄", test: t => /廃棄/.test(t) },
-  { label: "エセリアル", test: t => /エセリアル/.test(t) },
-  { label: "保留", test: t => /保留/.test(t) },
-  { label: "天賦", test: t => /天賦/.test(t) },
-  { label: "スライ", test: t => /スライ/.test(t) },
-  { label: "エナジー", test: t => /エナジー/.test(t) },
-  { label: "弱体", test: t => /弱体/.test(t) },
-  { label: "脱力", test: t => /脱力/.test(t) },
-  { label: "筋力", test: t => /筋力|Strength/i.test(t) },
-  { label: "敏捷", test: t => /敏捷/.test(t) },
-  { label: "毒", test: t => /毒/.test(t) },
-  { label: "ナイフ", test: t => /ナイフ/.test(t) },
-  { label: "スター", test: t => /スター/.test(t) },
-  { label: "鍛造", test: t => /鍛造/.test(t) },
-  { label: "召喚/オスティ", test: t => /召喚|オスティ/.test(t) },
-  { label: "破滅", test: t => /破滅/.test(t) },
-  { label: "ソウル", test: t => /ソウル/.test(t) },
-  { label: "オーブ/生成", test: t => /ライトニング|フロスト|ダーク|プラズマ|グラス|オーブ/.test(t) },
-  { label: "集中力", test: t => /集中力/.test(t) },
-  { label: "他プレイヤー", test: t => /他のプレイヤー|味方|すべてのプレイヤー/.test(t) }
-];
-
-function extractTags(effectText) {
-  const tags = KEYWORD_RULES.filter(r => r.test(effectText)).map(r => r.label);
-  return tags.length > 0 ? tags : ["その他特殊"];
+// 特徴タグ抽出（推測ヒント用）
+function extractTags(type, desc) {
+  const tags = [];
+  if (/ダメージ/.test(desc)) tags.push("ダメージ");
+  if (/ブロック/.test(desc)) tags.push("ブロック");
+  if (/すべての敵/.test(desc)) tags.push("全体対象");
+  if (/ランダムな敵/.test(desc)) tags.push("ランダム対象");
+  if (/引く|引か/.test(desc)) tags.push("ドロー");
+  if (/廃棄/.test(desc)) tags.push("廃棄");
+  if (/捨て/.test(desc)) tags.push("ディスカード");
+  if (/エナジー/.test(desc)) tags.push("エナジー");
+  if (/筋力/.test(desc)) tags.push("筋力");
+  if (/敏捷/.test(desc)) tags.push("敏捷");
+  if (/弱体/.test(desc)) tags.push("弱体");
+  if (/脱力/.test(desc)) tags.push("脱力");
+  if (/エセリアル/.test(desc)) tags.push("エセリアル");
+  if (/保留/.test(desc)) tags.push("保留");
+  if (/天賦/.test(desc)) tags.push("天賦");
+  if (/ナイフ/.test(desc)) tags.push("ナイフ");
+  if (/毒/.test(desc)) tags.push("毒");
+  if (/スター/.test(desc)) tags.push("スター");
+  if (/鍛造|ソヴリン・ブレード/.test(desc)) tags.push("鍛造/剣");
+  if (/召喚|オスティ/.test(desc)) tags.push("召喚/オスティ");
+  if (/破滅/.test(desc)) tags.push("破滅");
+  if (/ソウル/.test(desc)) tags.push("ソウル");
+  if (/ライトニング|フロスト|ダーク|プラズマ|グラス|オーブ|集中力/.test(desc)) tags.push("オーブ/集中力");
+  if (/状態異常|火傷|めまい|負傷|粘液|虚無/.test(desc)) tags.push("状態異常");
+  if (tags.length === 0) tags.push("特殊効果");
+  return tags;
 }
 
-// カードオブジェクト生成
-const ALL_CARDS = RAW_CARDS.map((row, idx) => {
-  const [character, rarity, cost, category, name, effect] = row;
-  return {
-    id: idx,
-    character,
-    rarity,
-    cost,
-    category,
-    name,
-    effect,
-    normName: normalizeKana(name),
-    normEffect: normalizeKana(effect),
-    tags: extractTags(effect)
-  };
+// かな正規化（カタカナ→ひらがな）
+function toHira(str) {
+  return str.replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+}
+
+// データベース構築＆ソート適用
+const CARDS = RAW_CARDS.map(([char, rarity, cost, type, name, desc]) => ({
+  char,
+  rarity,
+  cost,
+  type,
+  name,
+  desc,
+  tags: extractTags(type, desc),
+  searchKey: (name + " " + toHira(name) + " " + desc + " " + toHira(desc)).toLowerCase()
+})).sort((a, b) => {
+  const cDiff = CHAR_ORDER[a.char] - CHAR_ORDER[b.char];
+  if (cDiff !== 0) return cDiff;
+  const rDiff = RARITY_ORDER[a.rarity] - RARITY_ORDER[b.rarity];
+  if (rDiff !== 0) return rDiff;
+  const costDiff = costSortValue(a.cost) - costSortValue(b.cost);
+  if (costDiff !== 0) return costDiff;
+  return a.name.localeCompare(b.name, "ja");
 });
 
-// スタイルヘルパー
-function getCharClass(c) {
-  if (c === "アイアンクラッド") return "char-ironclad";
-  if (c === "サイレント") return "char-silent";
-  if (c === "リージェント") return "char-regent";
-  if (c === "ネクロバインダー") return "char-necro";
-  return "char-defect";
-}
+CARDS.forEach((c, idx) => { c.id = idx + 1; });
 
-function getRarClass(r) {
-  if (r === "ベーシック") return "rar-basic";
-  if (r === "コモン") return "rar-common";
-  if (r === "アンコモン") return "rar-uncommon";
-  if (r === "レア") return "rar-rare";
-  return "rar-ancient";
-}
-
-// ゲーム状態
+// =========================================================================
+// ゲーム状態管理
+// =========================================================================
 let targetCard = null;
 let guesses = [];
 let gameOver = false;
-let revealedHints = 0;
-let activeSuggestionIndex = -1;
-let currentSuggestions = [];
+let streak = 0;
+let acIndex = -1;
+let currentAcItems = [];
 
-// DOM要素
-const searchInput = document.getElementById("searchInput");
-const suggestionsBox = document.getElementById("suggestions");
-const guessTableBody = document.getElementById("guessTableBody");
-const attemptCountEl = document.getElementById("attemptCount");
-const poolCountEl = document.getElementById("poolCount");
-const resultBanner = document.getElementById("resultBanner");
-const hintsBox = document.getElementById("hintsBox");
-const hintBtn = document.getElementById("hintBtn");
-const giveUpBtn = document.getElementById("giveUpBtn");
-const newGameBtn = document.getElementById("newGameBtn");
-const charCheckboxes = document.querySelectorAll("#charFilters input[type='checkbox']");
+const charClassMap = {
+  "アイアンクラッド": "char-ironclad",
+  "サイレント": "char-silent",
+  "リージェント": "char-regent",
+  "ネクロバインダー": "char-necrobinder",
+  "ディフェクト": "char-defect"
+};
+
+const rarityClassMap = {
+  "コモン": "rarity-common",
+  "アンコモン": "rarity-uncommon",
+  "レア": "rarity-rare"
+};
 
 function getActivePool() {
-  const selectedChars = Array.from(charCheckboxes)
-    .filter(cb => cb.checked)
-    .map(cb => cb.value);
-  if (selectedChars.length === 0) return ALL_CARDS;
-  return ALL_CARDS.filter(c => selectedChars.includes(c.character));
+  const filter = document.getElementById("charFilter").value;
+  if (filter === "ALL") return CARDS;
+  return CARDS.filter(c => c.char === filter);
+}
+
+function getMaxAttempts() {
+  return parseInt(document.getElementById("modeSelect").value, 10);
+}
+
+function updateStatusBar() {
+  const max = getMaxAttempts();
+  const limitLabel = max >= 999 ? "∞" : max;
+  document.getElementById("attemptText").textContent = `${guesses.length} / ${limitLabel}`;
+  const filter = document.getElementById("charFilter").value;
+  const pool = getActivePool();
+  document.getElementById("poolText").textContent =
+    filter === "ALL" ? `全キャラ (${pool.length}枚)` : `${filter} (${pool.length}枚)`;
+  document.getElementById("streakText").textContent = streak;
 }
 
 function startNewGame() {
   const pool = getActivePool();
-  poolCountEl.textContent = pool.length;
   targetCard = pool[Math.floor(Math.random() * pool.length)];
   guesses = [];
   gameOver = false;
-  revealedHints = 0;
-  activeSuggestionIndex = -1;
-
-  attemptCountEl.textContent = "0";
-  resultBanner.style.display = "none";
-  resultBanner.className = "";
-  hintsBox.innerHTML = "";
-  searchInput.value = "";
-  searchInput.disabled = false;
-  suggestionsBox.style.display = "none";
-  giveUpBtn.disabled = false;
-
-  updateHintButton();
-  renderGuessTable();
+  document.getElementById("guessBody").innerHTML = "";
+  const banner = document.getElementById("resultBanner");
+  banner.classList.remove("show", "lose");
+  const input = document.getElementById("guessInput");
+  input.value = "";
+  input.disabled = false;
+  document.getElementById("submitGuessBtn").disabled = false;
+  closeAutocomplete();
+  updateStatusBar();
+  input.focus();
 }
 
-function updateHintButton() {
-  if (gameOver) {
-    hintBtn.disabled = true;
-    return;
-  }
-  if (revealedHints === 0) {
-    hintBtn.disabled = guesses.length < 3;
-    hintBtn.textContent = guesses.length < 3 ? `ヒント1 (あと${3 - guesses.length}回)` : "ヒント1を開く (文字数・頭文字)";
-  } else if (revealedHints === 1) {
-    hintBtn.disabled = guesses.length < 6;
-    hintBtn.textContent = guesses.length < 6 ? `ヒント2 (あと${6 - guesses.length}回)` : "ヒント2を開く (効果テキスト一部)";
+function renderCardDetailHtml(card) {
+  return `
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+      <span class="char-pill ${charClassMap[card.char]}">${card.char}</span>
+      <strong style="font-size:1.05rem;">${card.name}</strong>
+      <span class="${rarityClassMap[card.rarity]}" style="font-weight:700; font-size:0.85rem;">[${card.rarity}]</span>
+      <span style="font-size:0.85rem; color:#cbd5e1;">${card.type} / コスト: ${card.cost}</span>
+    </div>
+    <div style="font-size:0.88rem; color:#e2e8f0;">${card.desc}</div>
+  `;
+}
+
+function endGame(won) {
+  gameOver = true;
+  document.getElementById("guessInput").disabled = true;
+  document.getElementById("submitGuessBtn").disabled = true;
+  closeAutocomplete();
+
+  const banner = document.getElementById("resultBanner");
+  const title = document.getElementById("resultTitle");
+  const sub = document.getElementById("resultSub");
+  const detail = document.getElementById("answerDetail");
+
+  banner.classList.add("show");
+  if (won) {
+    banner.classList.remove("lose");
+    streak++;
+    title.textContent = `🎉 正解！ ${guesses.length}回目で的中しました！`;
+    sub.textContent = "「新しいお題」ボタンで次の問題に挑戦できます。";
   } else {
-    hintBtn.disabled = true;
-    hintBtn.textContent = "ヒント全開放済み";
+    banner.classList.add("lose");
+    streak = 0;
+    title.textContent = "💀 ゲーム終了！ 正解のカードはこちらです";
+    sub.textContent = "「新しいお題」ボタンで再挑戦できます。";
   }
+  detail.innerHTML = renderCardDetailHtml(targetCard);
+  updateStatusBar();
 }
 
-hintBtn.addEventListener("click", () => {
-  if (!targetCard || gameOver) return;
-  if (revealedHints === 0 && guesses.length >= 3) {
-    revealedHints = 1;
-    const chip = document.createElement("div");
-    chip.className = "hint-chip";
-    chip.textContent = `ヒント1: 名前は「${targetCard.name[0]}」から始まる全${targetCard.name.length}文字`;
-    hintsBox.appendChild(chip);
-  } else if (revealedHints === 1 && guesses.length >= 6) {
-    revealedHints = 2;
-    const masked = targetCard.effect.replace(/\d+/g, "？");
-    const chip = document.createElement("div");
-    chip.className = "hint-chip";
-    chip.textContent = `ヒント2: 効果「${masked}」`;
-    hintsBox.appendChild(chip);
+function compareCost(guessCost, ansCost) {
+  if (guessCost === ansCost) {
+    return { cls: "hit", label: guessCost, sub: "一致" };
   }
-  updateHintButton();
-});
-
-// コスト比較ロジック
-function compareCost(guessCost, targetCost) {
-  if (guessCost === targetCost) {
-    return { cls: "match-exact", text: guessCost };
+  if (guessCost === "X" || ansCost === "X") {
+    return { cls: "miss", label: guessCost, sub: ansCost === "X" ? "正解はX" : "正解は数値" };
   }
-  if (guessCost === "X" || targetCost === "X") {
-    return { cls: "match-miss", text: guessCost };
-  }
-  const gNum = parseInt(guessCost, 10);
-  const tNum = parseInt(targetCost, 10);
-  const arrow = tNum > gNum ? " ▲" : " ▼";
-  const cls = Math.abs(tNum - gNum) === 1 ? "match-partial" : "match-miss";
-  return { cls, text: `${guessCost}${arrow}` };
+  const g = parseInt(guessCost, 10);
+  const a = parseInt(ansCost, 10);
+  const diff = Math.abs(g - a);
+  const arrow = a > g ? "▲ もっと高い" : "▼ もっと低い";
+  return {
+    cls: diff === 1 ? "partial" : "miss",
+    label: guessCost,
+    sub: arrow
+  };
 }
 
-// タグ比較ロジック
-function compareTags(guessTags, targetTags) {
-  const exact = guessTags.length === targetTags.length && guessTags.every(t => targetTags.includes(t));
-  if (exact) {
-    return { cls: "match-exact", text: guessTags.join(" / ") };
-  }
-  const overlap = guessTags.filter(t => targetTags.includes(t));
-  if (overlap.length > 0) {
-    return { cls: "match-partial", text: guessTags.join(" / ") };
-  }
-  return { cls: "match-miss", text: guessTags.join(" / ") };
+function compareTags(guessTags, ansTags) {
+  const matched = guessTags.filter(t => ansTags.includes(t));
+  const exact = matched.length === ansTags.length && guessTags.length === ansTags.length;
+  let cls = "miss";
+  if (exact) cls = "hit";
+  else if (matched.length > 0) cls = "partial";
+  return {
+    cls,
+    label: guessTags.join(" / "),
+    sub: matched.length > 0 ? `共通: ${matched.join(", ")}` : "共通特徴なし"
+  };
 }
 
 function submitGuess(card) {
@@ -1246,239 +1274,241 @@ function submitGuess(card) {
   if (guesses.some(g => g.id === card.id)) return;
 
   guesses.unshift(card);
-  attemptCountEl.textContent = guesses.length;
-  searchInput.value = "";
-  suggestionsBox.style.display = "none";
-  activeSuggestionIndex = -1;
+  const tbody = document.getElementById("guessBody");
+  const tr = document.createElement("tr");
 
-  renderGuessTable();
-  updateHintButton();
+  const charMatch = card.char === targetCard.char;
+  const rarityMatch = card.rarity === targetCard.rarity;
+  const typeMatch = card.type === targetCard.type;
+  const costRes = compareCost(card.cost, targetCard.cost);
+  const tagRes = compareTags(card.tags, targetCard.tags);
+
+  tr.innerHTML = `
+    <td class="card-title-cell">
+      <span class="c-name">${card.name}</span>
+      <span class="c-desc">${card.desc}</span>
+    </td>
+    <td class="cell-char">
+      <div class="cell-box ${charMatch ? "hit" : "miss"}">
+        <span class="col-label">キャラ</span>
+        <span>${card.char}</span>
+      </div>
+    </td>
+    <td class="cell-rarity">
+      <div class="cell-box ${rarityMatch ? "hit" : "miss"}">
+        <span class="col-label">レアリティ</span>
+        <span>${card.rarity}</span>
+      </div>
+    </td>
+    <td class="cell-type">
+      <div class="cell-box ${typeMatch ? "hit" : "miss"}">
+        <span class="col-label">タイプ</span>
+        <span>${card.type}</span>
+      </div>
+    </td>
+    <td class="cell-cost">
+      <div class="cell-box ${costRes.cls}">
+        <span class="col-label">コスト</span>
+        <span>${costRes.label}</span>
+        <span class="cell-sub">${costRes.sub}</span>
+      </div>
+    </td>
+    <td class="cell-tags">
+      <div class="cell-box ${tagRes.cls}">
+        <span class="col-label">特徴</span>
+        <span style="font-size:0.8rem;">${tagRes.label}</span>
+        <span class="cell-sub">${tagRes.sub}</span>
+      </div>
+    </td>
+  `;
+  tbody.prepend(tr);
+  updateStatusBar();
+
+  document.getElementById("guessInput").value = "";
+  closeAutocomplete();
 
   if (card.id === targetCard.id) {
     endGame(true);
+  } else if (guesses.length >= getMaxAttempts()) {
+    endGame(false);
   }
 }
 
-function endGame(isWin) {
-  gameOver = true;
-  searchInput.disabled = true;
-  giveUpBtn.disabled = true;
-  updateHintButton();
-
-  resultBanner.style.display = "block";
-  resultBanner.className = isWin ? "win" : "lose";
-  const title = isWin
-    ? `正解！ ${guesses.length} 回目の推測で的中しました！`
-    : `ギブアップ！ 正解のカードは以下の通りです。`;
-
-  resultBanner.innerHTML = `
-    <h2>${title}</h2>
-    <div style="margin-top:8px; display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap;">
-      <span class="badge ${getCharClass(targetCard.character)}">${targetCard.character}</span>
-      <span class="badge ${getRarClass(targetCard.rarity)}">${targetCard.rarity}</span>
-      <span class="badge" style="background:#1e293b; border:1px solid #64748b;">コスト ${targetCard.cost}</span>
-      <span class="badge" style="background:#1e293b; border:1px solid #64748b;">${targetCard.category}</span>
-      <strong style="font-size:1.1rem; color:#fde047;">${targetCard.name}</strong>
-    </div>
-    <p style="margin-top:6px; font-size:0.9rem; color:#e2e8f0;">${targetCard.effect}</p>
-  `;
+// =========================================================================
+// オートコンプリート検索
+// =========================================================================
+function closeAutocomplete() {
+  const list = document.getElementById("acList");
+  list.classList.remove("open");
+  list.innerHTML = "";
+  acIndex = -1;
+  currentAcItems = [];
 }
 
-function renderGuessTable() {
-  if (guesses.length === 0) {
-    guessTableBody.innerHTML = `
-      <tr>
-        <td colspan="8" style="padding: 28px; color: var(--text-muted);">
-          上の検索ボックスからカードを選んで推測を開始してください。
-        </td>
-      </tr>
-    `;
+function renderAutocomplete(query) {
+  const list = document.getElementById("acList");
+  const q = toHira(query.trim().toLowerCase());
+  if (!q) {
+    closeAutocomplete();
+    return;
+  }
+  const guessedIds = new Set(guesses.map(g => g.id));
+  const pool = getActivePool();
+  const matches = pool
+    .filter(c => !guessedIds.has(c.id) && c.searchKey.includes(q))
+    .sort((a, b) => {
+      const aNameHit = toHira(a.name.toLowerCase()).startsWith(q) ? 0 : 1;
+      const bNameHit = toHira(b.name.toLowerCase()).startsWith(q) ? 0 : 1;
+      if (aNameHit !== bNameHit) return aNameHit - bNameHit;
+      return a.id - b.id;
+    })
+    .slice(0, 30);
+
+  currentAcItems = matches;
+  acIndex = matches.length > 0 ? 0 : -1;
+
+  if (matches.length === 0) {
+    list.innerHTML = `<div class="ac-item" style="color:var(--muted); cursor:default;">該当する未回答カードがありません</div>`;
+    list.classList.add("open");
     return;
   }
 
-  guessTableBody.innerHTML = guesses.map((g, idx) => {
-    const attemptNum = guesses.length - idx;
-    const charMatch = g.character === targetCard.character ? "match-exact" : "match-miss";
-    const rarMatch = g.rarity === targetCard.rarity ? "match-exact" : "match-miss";
-    const catMatch = g.category === targetCard.category ? "match-exact" : "match-miss";
-    const costRes = compareCost(g.cost, targetCard.cost);
-    const tagRes = compareTags(g.tags, targetCard.tags);
+  list.innerHTML = matches.map((c, idx) => `
+    <div class="ac-item ${idx === 0 ? "active" : ""}" data-idx="${idx}">
+      <div class="ac-left">
+        <span class="char-pill ${charClassMap[c.char]}">${c.char}</span>
+        <span class="ac-name ${rarityClassMap[c.rarity]}">${c.name}</span>
+      </div>
+      <span class="ac-meta">${c.rarity} / ${c.type} / コスト ${c.cost}</span>
+    </div>
+  `).join("");
 
+  list.querySelectorAll(".ac-item[data-idx]").forEach(el => {
+    el.addEventListener("click", () => {
+      const idx = parseInt(el.dataset.idx, 10);
+      submitGuess(currentAcItems[idx]);
+    });
+  });
+
+  list.classList.add("open");
+}
+
+function updateAcHighlight() {
+  const items = document.querySelectorAll("#acList .ac-item[data-idx]");
+  items.forEach((el, i) => {
+    el.classList.toggle("active", i === acIndex);
+    if (i === acIndex) el.scrollIntoView({ block: "nearest" });
+  });
+}
+
+// =========================================================================
+// カード図鑑モーダル
+// =========================================================================
+function renderDex() {
+  const q = toHira(document.getElementById("dexSearch").value.trim().toLowerCase());
+  const ch = document.getElementById("dexChar").value;
+  const rar = document.getElementById("dexRarity").value;
+  const typ = document.getElementById("dexType").value;
+  const cst = document.getElementById("dexCost").value;
+
+  const filtered = CARDS.filter(c => {
+    if (ch !== "ALL" && c.char !== ch) return false;
+    if (rar !== "ALL" && c.rarity !== rar) return false;
+    if (typ !== "ALL" && c.type !== typ) return false;
+    if (cst !== "ALL" && c.cost !== cst) return false;
+    if (q && !c.searchKey.includes(q)) return false;
+    return true;
+  });
+
+  document.getElementById("dexCountLabel").textContent = `表示: ${filtered.length}枚`;
+  const grid = document.getElementById("dexGrid");
+  grid.innerHTML = filtered.map(c => {
+    const rCls = c.rarity === "レア" ? "r-rare" : (c.rarity === "アンコモン" ? "r-uncommon" : "r-common");
     return `
-      <tr>
-        <td style="color: var(--text-muted); font-weight:bold;">${attemptNum}</td>
-        <td class="card-name-cell">${g.name}</td>
-        <td><span class="cell-box ${charMatch}">${g.character}</span></td>
-        <td><span class="cell-box ${rarMatch}">${g.rarity}</span></td>
-        <td><span class="cell-box ${costRes.cls}">${costRes.text}</span></td>
-        <td><span class="cell-box ${catMatch}">${g.category}</span></td>
-        <td><span class="cell-box ${tagRes.cls}" style="font-size:0.78rem;">${tagRes.text}</span></td>
-        <td class="effect-cell">${g.effect}</td>
-      </tr>
+      <div class="dex-card ${rCls}">
+        <div class="dex-top">
+          <span class="dex-name ${rarityClassMap[c.rarity]}">#${c.id} ${c.name}</span>
+          <span class="dex-cost">コスト ${c.cost}</span>
+        </div>
+        <div class="dex-tags">
+          <span class="char-pill ${charClassMap[c.char]}">${c.char}</span>
+          <span>${c.rarity}</span>
+          <span>・</span>
+          <span>${c.type}</span>
+        </div>
+        <div class="dex-desc">${c.desc}</div>
+      </div>
     `;
   }).join("");
 }
 
-// 検索サジェスト制御
-function updateSuggestions() {
-  const rawVal = searchInput.value.trim();
-  if (!rawVal) {
-    suggestionsBox.style.display = "none";
-    currentSuggestions = [];
-    return;
-  }
+// =========================================================================
+// イベントリスナー登録
+// =========================================================================
+document.getElementById("guessInput").addEventListener("input", e => {
+  renderAutocomplete(e.target.value);
+});
 
-  const query = normalizeKana(rawVal);
-  const guessedIds = new Set(guesses.map(g => g.id));
-  const pool = getActivePool();
-
-  currentSuggestions = pool
-    .filter(c => !guessedIds.has(c.id) && c.normName.includes(query))
-    .sort((a, b) => {
-      const aStarts = a.normName.startsWith(query) ? 0 : 1;
-      const bStarts = b.normName.startsWith(query) ? 0 : 1;
-      if (aStarts !== bStarts) return aStarts - bStarts;
-      return a.name.localeCompare(b.name, "ja");
-    })
-    .slice(0, 30);
-
-  if (currentSuggestions.length === 0) {
-    suggestionsBox.innerHTML = `<div style="padding:10px 12px; color:var(--text-muted); font-size:0.85rem;">一致する未選択カードがありません</div>`;
-    suggestionsBox.style.display = "block";
-    activeSuggestionIndex = -1;
-    return;
-  }
-
-  activeSuggestionIndex = 0;
-  renderSuggestionList();
-}
-
-function renderSuggestionList() {
-  suggestionsBox.innerHTML = currentSuggestions.map((c, idx) => `
-    <div class="suggestion-item ${idx === activeSuggestionIndex ? "active" : ""}" data-index="${idx}">
-      <div class="sug-left">
-        <span class="badge ${getCharClass(c.character)}">${c.character}</span>
-        <span class="badge ${getRarClass(c.rarity)}">${c.rarity}</span>
-        <strong>${c.name}</strong>
-      </div>
-      <span style="color:var(--text-muted); font-size:0.8rem;">コスト ${c.cost} / ${c.category}</span>
-    </div>
-  `).join("");
-  suggestionsBox.style.display = "block";
-
-  suggestionsBox.querySelectorAll(".suggestion-item").forEach(el => {
-    el.addEventListener("click", () => {
-      const idx = parseInt(el.dataset.index, 10);
-      submitGuess(currentSuggestions[idx]);
-    });
-  });
-}
-
-searchInput.addEventListener("input", updateSuggestions);
-
-searchInput.addEventListener("keydown", e => {
-  if (suggestionsBox.style.display === "none" || currentSuggestions.length === 0) return;
-
+document.getElementById("guessInput").addEventListener("keydown", e => {
   if (e.key === "ArrowDown") {
-    e.preventDefault();
-    activeSuggestionIndex = (activeSuggestionIndex + 1) % currentSuggestions.length;
-    renderSuggestionList();
+    if (currentAcItems.length > 0) {
+      e.preventDefault();
+      acIndex = (acIndex + 1) % currentAcItems.length;
+      updateAcHighlight();
+    }
   } else if (e.key === "ArrowUp") {
-    e.preventDefault();
-    activeSuggestionIndex = (activeSuggestionIndex - 1 + currentSuggestions.length) % currentSuggestions.length;
-    renderSuggestionList();
+    if (currentAcItems.length > 0) {
+      e.preventDefault();
+      acIndex = (acIndex - 1 + currentAcItems.length) % currentAcItems.length;
+      updateAcHighlight();
+    }
   } else if (e.key === "Enter") {
     e.preventDefault();
-    if (activeSuggestionIndex >= 0 && currentSuggestions[activeSuggestionIndex]) {
-      submitGuess(currentSuggestions[activeSuggestionIndex]);
+    if (acIndex >= 0 && currentAcItems[acIndex]) {
+      submitGuess(currentAcItems[acIndex]);
     }
   } else if (e.key === "Escape") {
-    suggestionsBox.style.display = "none";
+    closeAutocomplete();
+  }
+});
+
+document.getElementById("submitGuessBtn").addEventListener("click", () => {
+  if (acIndex >= 0 && currentAcItems[acIndex]) {
+    submitGuess(currentAcItems[acIndex]);
   }
 });
 
 document.addEventListener("click", e => {
-  if (!e.target.closest(".search-wrapper")) {
-    suggestionsBox.style.display = "none";
-  }
+  if (!e.target.closest(".search-area")) closeAutocomplete();
 });
 
-charCheckboxes.forEach(cb => {
-  cb.addEventListener("change", () => {
-    const checkedCount = Array.from(charCheckboxes).filter(c => c.checked).length;
-    if (checkedCount === 0) {
-      cb.checked = true;
-      return;
-    }
-    startNewGame();
-  });
+document.getElementById("newGameBtn").addEventListener("click", startNewGame);
+document.getElementById("charFilter").addEventListener("change", startNewGame);
+document.getElementById("modeSelect").addEventListener("change", () => {
+  updateStatusBar();
+  if (!gameOver && guesses.length >= getMaxAttempts()) endGame(false);
+});
+document.getElementById("giveUpBtn").addEventListener("click", () => {
+  if (!gameOver) endGame(false);
 });
 
-giveUpBtn.addEventListener("click", () => {
-  if (!gameOver && targetCard) {
-    endGame(false);
-  }
+document.getElementById("openDexBtn").addEventListener("click", () => {
+  renderDex();
+  document.getElementById("dexModal").classList.add("open");
+});
+document.getElementById("closeDexBtn").addEventListener("click", () => {
+  document.getElementById("dexModal").classList.remove("open");
+});
+document.getElementById("dexModal").addEventListener("click", e => {
+  if (e.target.id === "dexModal") document.getElementById("dexModal").classList.remove("open");
+});
+["dexSearch", "dexChar", "dexRarity", "dexType", "dexCost"].forEach(id => {
+  document.getElementById(id).addEventListener("input", renderDex);
+  document.getElementById(id).addEventListener("change", renderDex);
 });
 
-newGameBtn.addEventListener("click", startNewGame);
-
-// 収録カード一覧モーダル
-const compendiumModal = document.getElementById("compendiumModal");
-const compendiumGrid = document.getElementById("compendiumGrid");
-const compSearchInput = document.getElementById("compSearchInput");
-const compCharSelect = document.getElementById("compCharSelect");
-const compRarSelect = document.getElementById("compRarSelect");
-const compFilteredCount = document.getElementById("compFilteredCount");
-
-function renderCompendium() {
-  const q = normalizeKana(compSearchInput.value.trim());
-  const ch = compCharSelect.value;
-  const rar = compRarSelect.value;
-
-  const filtered = ALL_CARDS.filter(c => {
-    if (ch && c.character !== ch) return false;
-    if (rar && c.rarity !== rar) return false;
-    if (q && !c.normName.includes(q) && !c.normEffect.includes(q)) return false;
-    return true;
-  });
-
-  compFilteredCount.textContent = filtered.length;
-  compendiumGrid.innerHTML = filtered.map(c => `
-    <div class="comp-card">
-      <div class="comp-card-header">
-        <span>${c.name}</span>
-        <span style="color:var(--text-muted); font-size:0.78rem;">コスト ${c.cost}</span>
-      </div>
-      <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;">
-        <span class="badge ${getCharClass(c.character)}">${c.character}</span>
-        <span class="badge ${getRarClass(c.rarity)}">${c.rarity}</span>
-        <span class="badge" style="background:#111827; border:1px solid #475569;">${c.category}</span>
-      </div>
-      <div style="color:#cbd5e1; font-size:0.8rem;">${c.effect}</div>
-    </div>
-  `).join("");
-}
-
-document.getElementById("compendiumBtn").addEventListener("click", () => {
-  renderCompendium();
-  compendiumModal.style.display = "block";
-});
-
-document.getElementById("closeModalBtn").addEventListener("click", () => {
-  compendiumModal.style.display = "none";
-});
-
-compendiumModal.addEventListener("click", e => {
-  if (e.target === compendiumModal) {
-    compendiumModal.style.display = "none";
-  }
-});
-
-compSearchInput.addEventListener("input", renderCompendium);
-compCharSelect.addEventListener("change", renderCompendium);
-compRarSelect.addEventListener("change", renderCompendium);
-
-// 初期化
+// 初期起動
+document.getElementById("totalBadge").textContent = `全${CARDS.length}枚`;
 startNewGame();
 </script>
 </body>
