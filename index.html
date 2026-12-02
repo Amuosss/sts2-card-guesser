@@ -553,9 +553,9 @@
         <option value="ALL">全レアリティ</option>
         <option value="ベーシック">ベーシック</option>
         <option value="コモン">コモン</option>
+        <option value="アンコモン">アンコモン</option>
         <option value="レア">レア</option>
         <option value="エンシェント">エンシェント</option>
-        <option value="アンコモン">アンコモン</option>
       </select>
       <select id="dexType">
         <option value="ALL">全タイプ</option>
@@ -1063,7 +1063,7 @@ const RAW_CARDS = [
 
 // =========================================================================
 // レアリティ上書き定義＆ソート順位定義
-// （ベーシック → コモン → レア → エンシェント、コスト順: 0 → X → 1以上昇順）
+// （ベーシック → コモン → アンコモン → レア → エンシェント、コスト順: 0 → X → 1以上昇順）
 // =========================================================================
 const BASIC_CARDS = new Set([
   "ストライク",
@@ -1109,9 +1109,9 @@ const CHAR_ORDER = {
 const RARITY_ORDER = {
   "ベーシック": 1,
   "コモン": 2,
-  "レア": 3,
-  "エンシェント": 4,
-  "アンコモン": 5
+  "アンコモン": 3,
+  "レア": 4,
+  "エンシェント": 5
 };
 
 function costSortValue(costStr) {
@@ -1203,9 +1203,9 @@ const charClassMap = {
 const rarityClassMap = {
   "ベーシック": "rarity-basic",
   "コモン": "rarity-common",
+  "アンコモン": "rarity-uncommon",
   "レア": "rarity-rare",
-  "エンシェント": "rarity-ancient",
-  "アンコモン": "rarity-uncommon"
+  "エンシェント": "rarity-ancient"
 };
 
 function getActivePool() {
@@ -1454,9 +1454,10 @@ function updateAcHighlight() {
 function rarityCardClass(rarity) {
   if (rarity === "ベーシック") return "r-basic";
   if (rarity === "コモン") return "r-common";
+  if (rarity === "アンコモン") return "r-uncommon";
   if (rarity === "レア") return "r-rare";
   if (rarity === "エンシェント") return "r-ancient";
-  return "r-uncommon";
+  return "r-common";
 }
 
 function renderDex() {
