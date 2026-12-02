@@ -182,9 +182,11 @@
   .char-necrobinder { background: var(--necrobinder); }
   .char-defect { background: var(--defect); }
 
+  .rarity-basic { color: #94a3b8; }
   .rarity-common { color: #d8dee9; }
   .rarity-uncommon { color: #56b6f7; }
   .rarity-rare { color: #f6c945; }
+  .rarity-ancient { color: #e879f9; }
 
   .result-banner {
     background: var(--panel);
@@ -326,9 +328,11 @@
     flex-direction: column;
     gap: 5px;
   }
+  .dex-card.r-ancient { border-top: 3px solid #e879f9; }
   .dex-card.r-rare { border-top: 3px solid #f6c945; }
   .dex-card.r-uncommon { border-top: 3px solid #56b6f7; }
   .dex-card.r-common { border-top: 3px solid #8c9bb0; }
+  .dex-card.r-basic { border-top: 3px solid #64748b; }
   .dex-top {
     display: flex;
     align-items: center;
@@ -547,9 +551,11 @@
       </select>
       <select id="dexRarity">
         <option value="ALL">全レアリティ</option>
+        <option value="ベーシック">ベーシック</option>
         <option value="コモン">コモン</option>
-        <option value="アンコモン">アンコモン</option>
         <option value="レア">レア</option>
+        <option value="エンシェント">エンシェント</option>
+        <option value="アンコモン">アンコモン</option>
       </select>
       <select id="dexType">
         <option value="ALL">全タイプ</option>
@@ -1056,8 +1062,42 @@ const RAW_CARDS = [
 ];
 
 // =========================================================================
-// ソート順位定義（キャラ順 → レアリティ順 → コスト順: 0 → X → 1以上昇順）
+// レアリティ上書き定義＆ソート順位定義
+// （ベーシック → コモン → レア → エンシェント、コスト順: 0 → X → 1以上昇順）
 // =========================================================================
+const BASIC_CARDS = new Set([
+  "ストライク",
+  "防御",
+  "強打",
+  "無力化",
+  "サバイバー",
+  "落星",
+  "畏敬",
+  "解き放つ",
+  "ボディガード",
+  "デュアルキャスト",
+  "ザップ"
+]);
+
+const ANCIENT_CARDS = new Set([
+  "堕落",
+  "破砕",
+  "抑圧",
+  "死霊化",
+  "封印されし玉座",
+  "流星群",
+  "守護者",
+  "禁断の魔導書",
+  "クアッドキャスト",
+  "認知偏向"
+]);
+
+function resolveRarity(name, rawRarity) {
+  if (BASIC_CARDS.has(name)) return "ベーシック";
+  if (ANCIENT_CARDS.has(name)) return "エンシェント";
+  return rawRarity;
+}
+
 const CHAR_ORDER = {
   "アイアンクラッド": 1,
   "サイレント": 2,
@@ -1067,9 +1107,11 @@ const CHAR_ORDER = {
 };
 
 const RARITY_ORDER = {
-  "コモン": 1,
-  "アンコモン": 2,
-  "レア": 3
+  "ベーシック": 1,
+  "コモン": 2,
+  "レア": 3,
+  "エンシェント": 4,
+  "アンコモン": 5
 };
 
 function costSortValue(costStr) {
@@ -1116,16 +1158,19 @@ function toHira(str) {
 }
 
 // データベース構築＆ソート適用
-const CARDS = RAW_CARDS.map(([char, rarity, cost, type, name, desc]) => ({
-  char,
-  rarity,
-  cost,
-  type,
-  name,
-  desc,
-  tags: extractTags(type, desc),
-  searchKey: (name + " " + toHira(name) + " " + desc + " " + toHira(desc)).toLowerCase()
-})).sort((a, b) => {
+const CARDS = RAW_CARDS.map(([char, rawRarity, cost, type, name, desc]) => {
+  const rarity = resolveRarity(name, rawRarity);
+  return {
+    char,
+    rarity,
+    cost,
+    type,
+    name,
+    desc,
+    tags: extractTags(type, desc),
+    searchKey: (name + " " + toHira(name) + " " + desc + " " + toHira(desc)).toLowerCase()
+  };
+}).sort((a, b) => {
   const cDiff = CHAR_ORDER[a.char] - CHAR_ORDER[b.char];
   if (cDiff !== 0) return cDiff;
   const rDiff = RARITY_ORDER[a.rarity] - RARITY_ORDER[b.rarity];
@@ -1156,9 +1201,11 @@ const charClassMap = {
 };
 
 const rarityClassMap = {
+  "ベーシック": "rarity-basic",
   "コモン": "rarity-common",
-  "アンコモン": "rarity-uncommon",
-  "レア": "rarity-rare"
+  "レア": "rarity-rare",
+  "エンシェント": "rarity-ancient",
+  "アンコモン": "rarity-uncommon"
 };
 
 function getActivePool() {
@@ -1404,6 +1451,14 @@ function updateAcHighlight() {
 // =========================================================================
 // カード図鑑モーダル
 // =========================================================================
+function rarityCardClass(rarity) {
+  if (rarity === "ベーシック") return "r-basic";
+  if (rarity === "コモン") return "r-common";
+  if (rarity === "レア") return "r-rare";
+  if (rarity === "エンシェント") return "r-ancient";
+  return "r-uncommon";
+}
+
 function renderDex() {
   const q = toHira(document.getElementById("dexSearch").value.trim().toLowerCase());
   const ch = document.getElementById("dexChar").value;
@@ -1423,7 +1478,7 @@ function renderDex() {
   document.getElementById("dexCountLabel").textContent = `表示: ${filtered.length}枚`;
   const grid = document.getElementById("dexGrid");
   grid.innerHTML = filtered.map(c => {
-    const rCls = c.rarity === "レア" ? "r-rare" : (c.rarity === "アンコモン" ? "r-uncommon" : "r-common");
+    const rCls = rarityCardClass(c.rarity);
     return `
       <div class="dex-card ${rCls}">
         <div class="dex-top">
